@@ -1,0 +1,42 @@
+[
+  {
+    "s": "meas",
+    "why": "The book is upright and narrow; two points along its exposed page edge establish the pinch heading and height.",
+    "meas": [
+      "near: external 380,309",
+      "far: external 412,282",
+      "mid: external 395,296",
+      "back: external 174,204"
+    ],
+    "ops": [],
+    "boxes": null
+  },
+  {
+    "s": "exec",
+    "why": "The measured page edge runs at −43° in world XY. Aligning the hand along that edge lets the jaws pinch the two covers just below the top.",
+    "meas": [],
+    "ops": [
+      "T @mid+0,0,0.047 down-43 obj=book",
+      "C @mid+0,0,-0.023 down-43 obj=book",
+      "close obj=book",
+      "C d 0,0,0.075 obj=book @held"
+    ],
+    "boxes": null
+  },
+  {
+    "s": "exec",
+    "why": "Raise the hand vertically from the measured pose and inspect the grasp.",
+    "meas": [],
+    "ops": [
+      "C d 0,0,0.030 obj=book"
+    ],
+    "boxes": null
+  },
+  {
+    "s": "block",
+    "why": "The recorded action batch has ended. Stop without adding any action.",
+    "meas": [],
+    "ops": [],
+    "boxes": null
+  }
+]

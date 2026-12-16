@@ -1,0 +1,9 @@
+{
+  "benchmark": "libero10_collision",
+  "robot": "panda",
+  "simulator": "mujoco",
+  "step_owner": "policy",
+  "control_hz": 20,
+  "terminal_observation_steps": 10,
+  "defaults": {"episode": 0, "max-calls": 50, "max-wall": 600, "trace-budget-ms": 2000}
+}

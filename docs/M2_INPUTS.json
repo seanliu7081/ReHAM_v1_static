@@ -1,0 +1,86 @@
+{
+  "protocol_sha256": "75d1371a247f01456e51278fde4347c282717d1c1d0ae6ffde9b8899e57b4713",
+  "live_calls": 0,
+  "samples": {
+    "static": {
+      "observation_sha256": "0eef466ec1657dee254fd22de49677b843579cd87c667341a78201f4c00b150e",
+      "rgb_sha256": [
+        "3ef39e2e289af990a3ff4f6dafb62e8436c13d313a8364cfc9808ae621980ce9",
+        "6cf9ac82ccf865fa72699fb6f0fb5823dc9f91da51463df632bbef32c7c7c55c"
+      ],
+      "baseline_request_sha256": "35e5f240e86ed7cc21a917a2a0a53fb3f9d0ea24bceafd62c0ef474a951c13a9",
+      "current_request_sha256": "6752b1dca326cdd950d41e5812e60c5d550dcff14c9bb1d739b2b344b9349a32",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "tier": "default",
+      "dt_s": 0.05,
+      "rate": 0.0,
+      "source_frame": 0,
+      "reason": "initial_observation",
+      "status": "execute",
+      "actions": 4,
+      "queries": 2,
+      "archived_only": {
+        "input_tokens": 3852,
+        "output_tokens": 168,
+        "reasoning_tokens": 32,
+        "latency_s": 7.13,
+        "first_text_s": 4.284583806991577
+      }
+    },
+    "moving": {
+      "observation_sha256": "4556b33714a1bfa59eddb86bd93281136ce6c19a6471ab50a6a6a7f39d850fc5",
+      "rgb_sha256": [
+        "71e32e81ebb87b75723b2ef60e2d07c81c01dfd8683b94a8c26b9974cf5a86e5",
+        "e5bffcb6615af2ad5808ef0cd3784fefba9d7fc5833c8f8d8d303fce811acaa3"
+      ],
+      "baseline_request_sha256": "b851d5cfbaa48d59ac29977f63614d1f61c596089d6523fbcf4ba55f28df56f8",
+      "current_request_sha256": "8a5ad4563048d7318e1e271d2d65c2ef909f75b0bc13e33bea65b0ddf82bc9b5",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "tier": "default",
+      "dt_s": 0.05,
+      "rate": 1.0,
+      "source_frame": 0,
+      "reason": "initial_observation",
+      "status": "execute",
+      "actions": 1,
+      "queries": 2,
+      "archived_only": {
+        "input_tokens": 3913,
+        "output_tokens": 133,
+        "reasoning_tokens": 35,
+        "latency_s": 6.2,
+        "first_text_s": 3.5214715003967285
+      }
+    },
+    "correction": {
+      "observation_sha256": "f514714d8c2265f00aba35af8d38189459bc500235476417e761499c699f8d12",
+      "rgb_sha256": [
+        "8ef768d3ca53ae9e96f902d2faf59081aa5b35d73bf442d6401193bdb1832cf2",
+        "ee7599209548796a34472771300c45167aaa3af014d8a30f7afb5c7052106409",
+        "317b4d61050201a6c813ea74ee4235df44287d5c26459594ffd3048657c144cf"
+      ],
+      "baseline_request_sha256": "d52dd7bdc951580046acb389589fe40ed327a5638ff0fee61ed0c2a44cba715c",
+      "current_request_sha256": "44a4f39ce538d89903e32bb0f550adb8a26e1add71002af1967dc86b3eac14d6",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "tier": "default",
+      "dt_s": 0.06666666666666667,
+      "rate": 0.0,
+      "source_frame": 332,
+      "reason": "segment_stall",
+      "status": "execute",
+      "actions": 2,
+      "queries": 0,
+      "archived_only": {
+        "input_tokens": 8897,
+        "output_tokens": 186,
+        "reasoning_tokens": 0,
+        "latency_s": 6.75,
+        "first_text_s": 2.100123167037964
+      }
+    }
+  },
+  "paired_model_measurements": null
+}

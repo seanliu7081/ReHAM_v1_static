@@ -1,0 +1,239 @@
+{
+  "features": [
+    "close_gate",
+    "self_clearance",
+    "contact_leash",
+    "standoff_relay",
+    "thin_attach",
+    "limit_escape",
+    "protocol_feedback",
+    "finish_review",
+    "trace_search",
+    "self_collision_escape",
+    "zone_guard_align",
+    "limit_pin_escape"
+  ],
+  "harness_version": "v9",
+  "mode": "C",
+  "params": {
+    "F0": {
+      "clearance_m": 0.002,
+      "dg_move_m": 0.0015,
+      "lag_steps": 3,
+      "n_detect": 6,
+      "n_relief": 10,
+      "probe_drop_m": 0.0015,
+      "probe_rise_m": 0.002,
+      "retreat_lead_m": 0.005,
+      "rise_cap_m": 0.02
+    },
+    "F1": {
+      "free_ray_dz_m": 0.15,
+      "offtable_occ_dz_m": 0.02,
+      "qd_max": [
+        2.175,
+        2.175,
+        2.175,
+        2.175,
+        2.61,
+        2.61,
+        2.61
+      ],
+      "r_mount_m": 0.4
+    },
+    "F2": {
+      "F_impact_N": 40.0,
+      "F_steady_N": 22.0,
+      "L_cap_m": 0.006,
+      "L_contact_cap_m": 0.005,
+      "L_floor_m": 0.005,
+      "a_dec": 0.25,
+      "chord_gate_m": 0.01,
+      "constrained_steps": 2,
+      "kp": 400.0,
+      "lam": 0.025,
+      "lateral_cap_m": 0.004,
+      "physics_substeps": 8,
+      "tau_lead_s": 0.2,
+      "touch_min_pred_m": 0.0005,
+      "touch_ratio": 0.5,
+      "v_free": 0.08
+    },
+    "F3": {
+      "eps_relay_m": 0.005,
+      "max_span_m": 0.08
+    },
+    "F4": {
+      "hold_deficit_rad": 1e-05,
+      "lift_m": 0.01,
+      "release_deficit_rad": 1e-05,
+      "release_readings": 5,
+      "thin_gap_m": 0.002
+    },
+    "F5": {
+      "bias_trigger_rad": 0.0005,
+      "brake_target_offset_rad": 0.002,
+      "inward_bias_rad": 0.008,
+      "near_limit_rad": 0.002,
+      "other_joint_margin_rad": 0.01,
+      "release_floor_rad": 0.0001,
+      "trace_start_relief_rad": 0.0005
+    },
+    "F7": {
+      "band_m": 0.004,
+      "dip_m": 0.0005,
+      "dir_eps_m": 2e-05,
+      "dir_pair_window_m": 0.001,
+      "eps_m": 0.0001,
+      "fine_slack_m": 0.0045,
+      "fine_spacing_m": 0.003,
+      "floor_m": 0.001,
+      "ik_prefer": true,
+      "min_scale": 0.25,
+      "noise_m": 0.0003,
+      "relief_cap_m": 0.001,
+      "relief_joint_band_rad": 0.015,
+      "relief_patience": 8,
+      "relief_rad": 0.0,
+      "relief_scene_tol_m": 0.0005,
+      "resid_alpha": 0.3,
+      "resid_joints": [
+        5,
+        6,
+        7
+      ],
+      "scale_iters": 5,
+      "sweep_n": 5,
+      "trace_cap_m": 0.006,
+      "trace_dip_m": 0.0005,
+      "trace_end_m": 0.0055,
+      "trace_need_m": 0.0045,
+      "trace_relief_max": 32,
+      "zone_m": 0.0055
+    },
+    "F8": {
+      "arm_end_floor_final_only": true,
+      "map_excursion_tol_m": 0.005,
+      "max_relax_m": 0.004,
+      "out_of_map": "no_deeper",
+      "positive_anchor_floor_m": null,
+      "tracking_allowance_m": 0.002,
+      "window": 1
+    },
+    "F9": {
+      "grace_start_margin_rad": 0.01,
+      "grace_steps": 4,
+      "hold_gain": 0.1,
+      "hold_residual": true,
+      "hold_residual_gain": 1.0,
+      "intent_tol_rad": 0.005,
+      "levels_rad": [
+        0.03,
+        0.06,
+        0.09
+      ],
+      "load_demand_rad": 0.002,
+      "max_episodes": 2,
+      "moved_rad": 0.0001,
+      "noise_rad": 0.0001,
+      "nonmoving_waiver_steps": 30,
+      "payload_self_need_m": 0.005,
+      "pin_slack_rad": 0.0006,
+      "pinned_rad": 0.001,
+      "prompt_addendum": false,
+      "release_bias_rad": 0.001,
+      "scene_needs_m": [
+        [
+          "arm",
+          0.005
+        ],
+        [
+          "palm",
+          0.003
+        ],
+        [
+          "finger",
+          0.005
+        ],
+        [
+          "payload",
+          0.005
+        ],
+        [
+          "plane_arm",
+          0.008
+        ],
+        [
+          "plane_palm",
+          0.005
+        ],
+        [
+          "plane_finger",
+          0.005
+        ],
+        [
+          "plane_payload",
+          0.005
+        ]
+      ],
+      "scene_tol_m": 0.0005,
+      "self_band_m": 0.014,
+      "self_cap_m": 0.03,
+      "self_tol_m": 0.0003,
+      "settle_samples": [
+        5,
+        15
+      ],
+      "settle_steps": 15,
+      "trigger_margin_rad": 0.01,
+      "wrist_joints": [
+        5,
+        6,
+        7
+      ]
+    },
+    "P1": {
+      "anchor_decimals": 3,
+      "anchors_max": 8,
+      "direction_decimals": 2,
+      "grow_min_height_m": 0.004,
+      "grow_radius_m": 0.12,
+      "measure_decimals": 4
+    },
+    "P2": {
+      "closed_empty_gap_m": 0.002,
+      "cluster_link_m": 0.012,
+      "cluster_seed_margin_m": 0.012,
+      "lift_clear_m": 0.12,
+      "retract_low_m": 0.2,
+      "retract_m": 0.11,
+      "retract_near_m": 0.06,
+      "retract_open_min_m": 0.075,
+      "retract_steps_left": 90,
+      "slab_face_inset_m": 0.003,
+      "slab_margin_m": 0.004,
+      "slab_min_points": 5
+    },
+    "T1": {
+      "budget_ms": 10000.0,
+      "posture_retry": 2,
+      "seeds": 2,
+      "start_slack": 0.8
+    }
+  },
+  "params_sha256": "698630dabbebf939c6da0b70392cef246be7bfd6f66188efd931940a5e62e917",
+  "v9_flags": [
+    "F0",
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F7",
+    "F8",
+    "F9",
+    "P1",
+    "P2",
+    "T1"
+  ]
+}

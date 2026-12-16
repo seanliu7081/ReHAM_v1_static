@@ -1,0 +1,613 @@
+{
+  "motion_ready_0": {
+    "gpu": 0,
+    "policy_sha256": "24bcf74eeaae3964e1ca581655124b66e309966a12819e09ae674f31a102c237",
+    "calibration_sha256": "a6db6a982e4a1b153f81e356380b998211ceb2da76077b70a0371d1192f7d2ad",
+    "protocol_sha256": "75d1371a247f01456e51278fde4347c282717d1c1d0ae6ffde9b8899e57b4713",
+    "core_sha256": "75faee5f640f76c458a1fd4c408aecbd11d73bd410acb52d1c6140743b4b4585",
+    "driver_sha256": "49e585940350f29f9c894d7eb3519edbf16fe4c38581bb86e94c6758eefcdb4e",
+    "adapter_sha256": "585278629635db3a0d57b15d58c3a97165ef303d318cdfdd972654be7aea4f3c",
+    "fixture": "dynamic_review.jsonl",
+    "replay_sha256": "77a1d66b72dd8cc7d588757b7f4945904330855eb81ccf2d7be6b35a8e75c475",
+    "status": "finished",
+    "policy_status": "finished",
+    "official_success": true,
+    "terminal_passed": 10,
+    "score": null,
+    "strict_dynamic_success": true,
+    "collision_free_success": true,
+    "scene_collision_free": true,
+    "active": 994,
+    "terminal": 10,
+    "host_tail": 0,
+    "total": 1004,
+    "phases": {
+      "clock_wait": 421,
+      "safe_wait": 99,
+      "trajectory": 63,
+      "contact": 246,
+      "gripper": 34,
+      "retreat": 91,
+      "review_hold": 40,
+      "terminal_settle": 10
+    },
+    "host_checked": 0,
+    "postchecks": {
+      "ok": 1004
+    },
+    "compensation": {
+      "model": 240,
+      "perception": 31,
+      "planning": 117,
+      "certificate": 2,
+      "staging_perception": 21,
+      "interaction_certificate": 9,
+      "contact_evidence": 1
+    },
+    "transfer": {
+      "close": 235,
+      "held": 245,
+      "opening": 623,
+      "separated": 690,
+      "withdrawn": 703,
+      "segments": 9,
+      "interception": {
+        "launch": 415,
+        "handoff": 581,
+        "error_m": 0.003486177697640256,
+        "review": 914,
+        "settled_steps": 40,
+        "reviewed_return": 994
+      },
+      "final_spread_m": 4.768898083941294e-06,
+      "physics": {
+        "bilateral_contact": true,
+        "physically_lifted": true,
+        "physically_released": true
+      }
+    },
+    "calls": 3,
+    "live_calls": 0,
+    "gate_timing_ms": {
+      "samples": 994,
+      "admission": {
+        "p50": 27.5251,
+        "p95": 45.0823
+      },
+      "transport": {
+        "p50": 15.0996,
+        "p95": 18.8226
+      },
+      "postcheck": {
+        "p50": 5.6844,
+        "p95": 575.173
+      },
+      "checks": {
+        "p50": 42.554,
+        "p95": 607.4129
+      },
+      "total": {
+        "p50": 57.0387,
+        "p95": 622.8211
+      }
+    },
+    "wall_s": 204.3,
+    "policy_wall_s": 204.0,
+    "keyframes": 253,
+    "keyframe_wall_s": 125.59364,
+    "max_observation_gap_s": 0.20000000000000284,
+    "sam_calls": 6,
+    "sam_s": 0.8,
+    "detector_assets": {
+      "checkpoint_sha256": "0567debeec80ba4ac6369540c6c248025283cb3ff2b92827509e57e2b3541cb6",
+      "checkpoint_bytes": 3502755717,
+      "tokenizer_sha256": "924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a",
+      "detector_source_sha256": "46445dc9bf7af7f967a041cdec4d10cf378de12fcef3d15f8d7d588c2a97df24",
+      "confidence_threshold": 0.2
+    },
+    "warmup": {
+      "device": "cuda:0",
+      "result": "certified",
+      "stage": "search",
+      "gpu_near": true,
+      "ms": 750.5
+    },
+    "trace_requests": 3,
+    "trace_results": {
+      "certified": 2,
+      "no_path": 1
+    },
+    "trace_executions": 2,
+    "trace_p50_ms": 282.1,
+    "trace_p95_ms": 1381.8,
+    "rejected_handoffs": []
+  },
+  "motion_ready_2": {
+    "gpu": 2,
+    "policy_sha256": "24bcf74eeaae3964e1ca581655124b66e309966a12819e09ae674f31a102c237",
+    "calibration_sha256": "a6db6a982e4a1b153f81e356380b998211ceb2da76077b70a0371d1192f7d2ad",
+    "protocol_sha256": "75d1371a247f01456e51278fde4347c282717d1c1d0ae6ffde9b8899e57b4713",
+    "core_sha256": "75faee5f640f76c458a1fd4c408aecbd11d73bd410acb52d1c6140743b4b4585",
+    "driver_sha256": "49e585940350f29f9c894d7eb3519edbf16fe4c38581bb86e94c6758eefcdb4e",
+    "adapter_sha256": "585278629635db3a0d57b15d58c3a97165ef303d318cdfdd972654be7aea4f3c",
+    "fixture": "dynamic_review.jsonl",
+    "replay_sha256": "77a1d66b72dd8cc7d588757b7f4945904330855eb81ccf2d7be6b35a8e75c475",
+    "status": "finish_unconfirmed",
+    "policy_status": "finish_unconfirmed",
+    "official_success": false,
+    "terminal_passed": 10,
+    "score": null,
+    "strict_dynamic_success": false,
+    "collision_free_success": false,
+    "scene_collision_free": true,
+    "active": 892,
+    "terminal": 10,
+    "host_tail": 0,
+    "total": 902,
+    "phases": {
+      "clock_wait": 544,
+      "safe_wait": 86,
+      "trajectory": 64,
+      "contact": 147,
+      "gripper": 11,
+      "review_hold": 40,
+      "terminal_settle": 10
+    },
+    "host_checked": 0,
+    "postchecks": {
+      "ok": 902
+    },
+    "compensation": {
+      "model": 240,
+      "perception": 31,
+      "planning": 247,
+      "certificate": 2,
+      "staging_perception": 21,
+      "interaction_certificate": 3
+    },
+    "transfer": {
+      "stopped": 692,
+      "reason": "certificate_deadline",
+      "physics": {
+        "bilateral_contact": true,
+        "physically_lifted": true,
+        "physically_released": false
+      }
+    },
+    "calls": 3,
+    "live_calls": 0,
+    "gate_timing_ms": {
+      "samples": 892,
+      "admission": {
+        "p50": 25.4377,
+        "p95": 28.5401
+      },
+      "transport": {
+        "p50": 17.703,
+        "p95": 19.0574
+      },
+      "postcheck": {
+        "p50": 5.3287,
+        "p95": 579.979
+      },
+      "checks": {
+        "p50": 31.283,
+        "p95": 605.4223
+      },
+      "total": {
+        "p50": 49.5718,
+        "p95": 623.1669
+      }
+    },
+    "wall_s": 188.9,
+    "policy_wall_s": 188.7,
+    "keyframes": 226,
+    "keyframe_wall_s": 114.5545,
+    "max_observation_gap_s": 0.20000000000000284,
+    "sam_calls": 6,
+    "sam_s": 0.8,
+    "detector_assets": {
+      "checkpoint_sha256": "0567debeec80ba4ac6369540c6c248025283cb3ff2b92827509e57e2b3541cb6",
+      "checkpoint_bytes": 3502755717,
+      "tokenizer_sha256": "924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a",
+      "detector_source_sha256": "46445dc9bf7af7f967a041cdec4d10cf378de12fcef3d15f8d7d588c2a97df24",
+      "confidence_threshold": 0.2
+    },
+    "warmup": {
+      "device": "cuda:0",
+      "result": "certified",
+      "stage": "search",
+      "gpu_near": true,
+      "ms": 826.6
+    },
+    "trace_requests": 5,
+    "trace_results": {
+      "certified": 2,
+      "no_path": 3
+    },
+    "trace_executions": 2,
+    "trace_p50_ms": 292.5,
+    "trace_p95_ms": 1406.3,
+    "rejected_handoffs": [
+      {
+        "step": 570,
+        "predicted_tick": 7,
+        "reason": "static_collision",
+        "group": "finger",
+        "clearance_m": 0.003957705651398273,
+        "need_m": 0.005
+      }
+    ]
+  },
+  "motion_ready_4": {
+    "gpu": 4,
+    "policy_sha256": "24bcf74eeaae3964e1ca581655124b66e309966a12819e09ae674f31a102c237",
+    "calibration_sha256": "a6db6a982e4a1b153f81e356380b998211ceb2da76077b70a0371d1192f7d2ad",
+    "protocol_sha256": "75d1371a247f01456e51278fde4347c282717d1c1d0ae6ffde9b8899e57b4713",
+    "core_sha256": "75faee5f640f76c458a1fd4c408aecbd11d73bd410acb52d1c6140743b4b4585",
+    "driver_sha256": "49e585940350f29f9c894d7eb3519edbf16fe4c38581bb86e94c6758eefcdb4e",
+    "adapter_sha256": "585278629635db3a0d57b15d58c3a97165ef303d318cdfdd972654be7aea4f3c",
+    "fixture": "dynamic_review.jsonl",
+    "replay_sha256": "77a1d66b72dd8cc7d588757b7f4945904330855eb81ccf2d7be6b35a8e75c475",
+    "status": "finish_unconfirmed",
+    "policy_status": "finish_unconfirmed",
+    "official_success": false,
+    "terminal_passed": 10,
+    "score": null,
+    "strict_dynamic_success": false,
+    "collision_free_success": false,
+    "scene_collision_free": true,
+    "active": 1317,
+    "terminal": 10,
+    "host_tail": 0,
+    "total": 1327,
+    "phases": {
+      "clock_wait": 534,
+      "safe_wait": 465,
+      "trajectory": 75,
+      "contact": 147,
+      "gripper": 11,
+      "retreat": 45,
+      "review_hold": 40,
+      "terminal_settle": 10
+    },
+    "host_checked": 0,
+    "postchecks": {
+      "ok": 1327
+    },
+    "compensation": {
+      "model": 240,
+      "perception": 31,
+      "planning": 166,
+      "certificate": 2,
+      "staging_perception": 68,
+      "interaction_certificate": 27
+    },
+    "transfer": {
+      "stopped": 1117,
+      "reason": "certificate_deadline",
+      "physics": {
+        "bilateral_contact": true,
+        "physically_lifted": true,
+        "physically_released": false
+      }
+    },
+    "calls": 3,
+    "live_calls": 0,
+    "gate_timing_ms": {
+      "samples": 1317,
+      "admission": {
+        "p50": 25.7357,
+        "p95": 28.8276
+      },
+      "transport": {
+        "p50": 17.9239,
+        "p95": 19.8689
+      },
+      "postcheck": {
+        "p50": 5.4329,
+        "p95": 591.8981
+      },
+      "checks": {
+        "p50": 31.7228,
+        "p95": 618.7667
+      },
+      "total": {
+        "p50": 50.267,
+        "p95": 636.5607
+      }
+    },
+    "wall_s": 268.6,
+    "policy_wall_s": 268.3,
+    "keyframes": 332,
+    "keyframe_wall_s": 171.91918,
+    "max_observation_gap_s": 0.20000000000000284,
+    "sam_calls": 6,
+    "sam_s": 0.8,
+    "detector_assets": {
+      "checkpoint_sha256": "0567debeec80ba4ac6369540c6c248025283cb3ff2b92827509e57e2b3541cb6",
+      "checkpoint_bytes": 3502755717,
+      "tokenizer_sha256": "924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a",
+      "detector_source_sha256": "46445dc9bf7af7f967a041cdec4d10cf378de12fcef3d15f8d7d588c2a97df24",
+      "confidence_threshold": 0.2
+    },
+    "warmup": {
+      "device": "cuda:0",
+      "result": "certified",
+      "stage": "search",
+      "gpu_near": true,
+      "ms": 777.0
+    },
+    "trace_requests": 4,
+    "trace_results": {
+      "certified": 3,
+      "no_path": 1
+    },
+    "trace_executions": 3,
+    "trace_p50_ms": 293.5,
+    "trace_p95_ms": 1484.1,
+    "rejected_handoffs": [
+      {
+        "step": 911,
+        "predicted_tick": 73,
+        "reason": "dynamic_collision",
+        "group": "payload",
+        "clearance_m": 0.006989775627016076,
+        "need_m": 0.007000000000000001
+      },
+      {
+        "step": 1072,
+        "predicted_tick": 48,
+        "reason": "dynamic_collision",
+        "group": "finger",
+        "clearance_m": 0.004698685016721002,
+        "need_m": 0.007000000000000001
+      }
+    ]
+  },
+  "motion_ready_5": {
+    "gpu": 5,
+    "policy_sha256": "24bcf74eeaae3964e1ca581655124b66e309966a12819e09ae674f31a102c237",
+    "calibration_sha256": "a6db6a982e4a1b153f81e356380b998211ceb2da76077b70a0371d1192f7d2ad",
+    "protocol_sha256": "75d1371a247f01456e51278fde4347c282717d1c1d0ae6ffde9b8899e57b4713",
+    "core_sha256": "75faee5f640f76c458a1fd4c408aecbd11d73bd410acb52d1c6140743b4b4585",
+    "driver_sha256": "49e585940350f29f9c894d7eb3519edbf16fe4c38581bb86e94c6758eefcdb4e",
+    "adapter_sha256": "585278629635db3a0d57b15d58c3a97165ef303d318cdfdd972654be7aea4f3c",
+    "fixture": "dynamic_review.jsonl",
+    "replay_sha256": "77a1d66b72dd8cc7d588757b7f4945904330855eb81ccf2d7be6b35a8e75c475",
+    "status": "finished",
+    "policy_status": "finished",
+    "official_success": true,
+    "terminal_passed": 10,
+    "score": null,
+    "strict_dynamic_success": true,
+    "collision_free_success": true,
+    "scene_collision_free": true,
+    "active": 991,
+    "terminal": 10,
+    "host_tail": 0,
+    "total": 1001,
+    "phases": {
+      "clock_wait": 423,
+      "safe_wait": 99,
+      "trajectory": 63,
+      "contact": 246,
+      "gripper": 29,
+      "retreat": 91,
+      "review_hold": 40,
+      "terminal_settle": 10
+    },
+    "host_checked": 0,
+    "postchecks": {
+      "ok": 1001
+    },
+    "compensation": {
+      "model": 240,
+      "perception": 31,
+      "planning": 119,
+      "certificate": 1,
+      "staging_perception": 23,
+      "interaction_certificate": 9
+    },
+    "transfer": {
+      "close": 235,
+      "held": 245,
+      "opening": 625,
+      "separated": 686,
+      "withdrawn": 700,
+      "segments": 9,
+      "interception": {
+        "launch": 418,
+        "handoff": 583,
+        "error_m": 0.008080108953192066,
+        "review": 911,
+        "settled_steps": 40,
+        "reviewed_return": 991
+      },
+      "final_spread_m": 6.292348879221502e-06,
+      "physics": {
+        "bilateral_contact": true,
+        "physically_lifted": true,
+        "physically_released": true
+      }
+    },
+    "calls": 3,
+    "live_calls": 0,
+    "gate_timing_ms": {
+      "samples": 991,
+      "admission": {
+        "p50": 27.6992,
+        "p95": 45.7341
+      },
+      "transport": {
+        "p50": 16.083,
+        "p95": 19.2669
+      },
+      "postcheck": {
+        "p50": 5.8266,
+        "p95": 583.1658
+      },
+      "checks": {
+        "p50": 42.8974,
+        "p95": 620.3451
+      },
+      "total": {
+        "p50": 58.2862,
+        "p95": 637.5193
+      }
+    },
+    "wall_s": 206.3,
+    "policy_wall_s": 206.0,
+    "keyframes": 251,
+    "keyframe_wall_s": 125.99744,
+    "max_observation_gap_s": 0.20000000000000284,
+    "sam_calls": 6,
+    "sam_s": 0.8,
+    "detector_assets": {
+      "checkpoint_sha256": "0567debeec80ba4ac6369540c6c248025283cb3ff2b92827509e57e2b3541cb6",
+      "checkpoint_bytes": 3502755717,
+      "tokenizer_sha256": "924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a",
+      "detector_source_sha256": "46445dc9bf7af7f967a041cdec4d10cf378de12fcef3d15f8d7d588c2a97df24",
+      "confidence_threshold": 0.2
+    },
+    "warmup": {
+      "device": "cuda:0",
+      "result": "certified",
+      "stage": "search",
+      "gpu_near": true,
+      "ms": 837.0
+    },
+    "trace_requests": 3,
+    "trace_results": {
+      "certified": 2,
+      "no_path": 1
+    },
+    "trace_executions": 2,
+    "trace_p50_ms": 326.7,
+    "trace_p95_ms": 1374.1,
+    "rejected_handoffs": []
+  },
+  "motion_ready_6": {
+    "gpu": 6,
+    "policy_sha256": "24bcf74eeaae3964e1ca581655124b66e309966a12819e09ae674f31a102c237",
+    "calibration_sha256": "a6db6a982e4a1b153f81e356380b998211ceb2da76077b70a0371d1192f7d2ad",
+    "protocol_sha256": "75d1371a247f01456e51278fde4347c282717d1c1d0ae6ffde9b8899e57b4713",
+    "core_sha256": "75faee5f640f76c458a1fd4c408aecbd11d73bd410acb52d1c6140743b4b4585",
+    "driver_sha256": "49e585940350f29f9c894d7eb3519edbf16fe4c38581bb86e94c6758eefcdb4e",
+    "adapter_sha256": "585278629635db3a0d57b15d58c3a97165ef303d318cdfdd972654be7aea4f3c",
+    "fixture": "dynamic_review.jsonl",
+    "replay_sha256": "77a1d66b72dd8cc7d588757b7f4945904330855eb81ccf2d7be6b35a8e75c475",
+    "status": "finished",
+    "policy_status": "finished",
+    "official_success": true,
+    "terminal_passed": 10,
+    "score": null,
+    "strict_dynamic_success": true,
+    "collision_free_success": true,
+    "scene_collision_free": true,
+    "active": 987,
+    "terminal": 10,
+    "host_tail": 0,
+    "total": 997,
+    "phases": {
+      "clock_wait": 426,
+      "safe_wait": 91,
+      "trajectory": 64,
+      "contact": 246,
+      "gripper": 29,
+      "retreat": 91,
+      "review_hold": 40,
+      "terminal_settle": 10
+    },
+    "host_checked": 0,
+    "postchecks": {
+      "ok": 997
+    },
+    "compensation": {
+      "model": 240,
+      "perception": 30,
+      "planning": 122,
+      "certificate": 2,
+      "staging_perception": 22,
+      "interaction_certificate": 9,
+      "contact_evidence": 1
+    },
+    "transfer": {
+      "close": 234,
+      "held": 244,
+      "opening": 621,
+      "separated": 684,
+      "withdrawn": 696,
+      "segments": 9,
+      "interception": {
+        "launch": 419,
+        "handoff": 579,
+        "error_m": 0.0030197978581041167,
+        "review": 907,
+        "settled_steps": 40,
+        "reviewed_return": 987
+      },
+      "final_spread_m": 2.395738420973609e-06,
+      "physics": {
+        "bilateral_contact": true,
+        "physically_lifted": true,
+        "physically_released": true
+      }
+    },
+    "calls": 3,
+    "live_calls": 0,
+    "gate_timing_ms": {
+      "samples": 987,
+      "admission": {
+        "p50": 27.2165,
+        "p95": 44.9675
+      },
+      "transport": {
+        "p50": 15.5611,
+        "p95": 18.8482
+      },
+      "postcheck": {
+        "p50": 5.4522,
+        "p95": 572.7935
+      },
+      "checks": {
+        "p50": 42.3692,
+        "p95": 603.4038
+      },
+      "total": {
+        "p50": 57.7286,
+        "p95": 620.6354
+      }
+    },
+    "wall_s": 203.2,
+    "policy_wall_s": 202.9,
+    "keyframes": 252,
+    "keyframe_wall_s": 123.64416,
+    "max_observation_gap_s": 0.20000000000000284,
+    "sam_calls": 6,
+    "sam_s": 0.8,
+    "detector_assets": {
+      "checkpoint_sha256": "0567debeec80ba4ac6369540c6c248025283cb3ff2b92827509e57e2b3541cb6",
+      "checkpoint_bytes": 3502755717,
+      "tokenizer_sha256": "924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a",
+      "detector_source_sha256": "46445dc9bf7af7f967a041cdec4d10cf378de12fcef3d15f8d7d588c2a97df24",
+      "confidence_threshold": 0.2
+    },
+    "warmup": {
+      "device": "cuda:0",
+      "result": "certified",
+      "stage": "search",
+      "gpu_near": true,
+      "ms": 787.2
+    },
+    "trace_requests": 3,
+    "trace_results": {
+      "certified": 2,
+      "no_path": 1
+    },
+    "trace_executions": 2,
+    "trace_p50_ms": 293.6,
+    "trace_p95_ms": 1371.0,
+    "rejected_handoffs": []
+  }
+}

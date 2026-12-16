@@ -1,0 +1,3 @@
+{"status":"execute","why":"check the sensors and controller","measurements":[],"segments":[{"object":null,"checkpoint":null,"candidates":[{"skill":"wait","steps":1}]}],"obstacle_map":null}
+{"status":"finish","why":"end of smoke test","measurements":[],"segments":[],"obstacle_map":null}
+{"status":"finish","why":"end after review","measurements":[],"segments":[],"obstacle_map":null}

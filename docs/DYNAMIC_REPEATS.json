@@ -1,0 +1,348 @@
+{
+  "case": "belt_place_init0",
+  "first_pair_in": "DYNAMIC_PAIRS.json",
+  "trace_budget_ms": 10000,
+  "sim_model_latency_s": 4,
+  "builds": {
+    "previous": "e523cdb58cefb155",
+    "current": "ce98b5ebff67e8e5"
+  },
+  "policy_sha256": "24bcf74eeaae3964e1ca581655124b66e309966a12819e09ae674f31a102c237",
+  "replay_sha256": {
+    "previous": "5b2f97d40265e74c0a6f93a5a2cad4ae9e66a50a36afa010722a5f9904798116",
+    "current": "8b68449545f86029e825147175247b6394277df136f9f43d3535406c5b03dc7a"
+  },
+  "pairs": [
+    {
+      "gpu": 1,
+      "previous": {
+        "strict": false,
+        "status": "unsafe_to_wait",
+        "clean": true,
+        "calls": 1,
+        "steps": 608,
+        "terminal_passed": 0,
+        "policy_s": 130.6,
+        "compensation": {
+          "model": 80,
+          "perception": 29,
+          "planning": 117,
+          "certificate": 1,
+          "staging_perception": 25,
+          "interaction_certificate": 1
+        },
+        "first_failed_segment": null,
+        "material": {
+          "bilateral_contact": true,
+          "physically_lifted": true,
+          "physically_released": false
+        },
+        "postchecks": {
+          "ok": 608
+        }
+      },
+      "current": {
+        "strict": false,
+        "status": "finish_unconfirmed",
+        "clean": true,
+        "calls": 3,
+        "steps": 1597,
+        "terminal_passed": 10,
+        "policy_s": 315.7,
+        "compensation": {
+          "model": 240,
+          "perception": 31,
+          "planning": 125,
+          "certificate": 2,
+          "staging_perception": 71,
+          "interaction_certificate": 45,
+          "contact_evidence": 6
+        },
+        "first_failed_segment": {
+          "time_step": 1387,
+          "reason": "certificate_deadline"
+        },
+        "material": {
+          "bilateral_contact": true,
+          "physically_lifted": true,
+          "physically_released": false
+        },
+        "postchecks": {
+          "ok": 1597
+        }
+      }
+    },
+    {
+      "gpu": 0,
+      "previous": {
+        "strict": false,
+        "status": "finished",
+        "clean": true,
+        "calls": 2,
+        "steps": 1639,
+        "terminal_passed": 10,
+        "policy_s": 387.7,
+        "compensation": {
+          "model": 160,
+          "perception": 29,
+          "planning": 683,
+          "certificate": 4,
+          "staging_perception": 51,
+          "interaction_certificate": 2
+        },
+        "first_failed_segment": {
+          "time_step": 1549,
+          "reason": "tube_exit"
+        },
+        "material": {
+          "bilateral_contact": true,
+          "physically_lifted": true,
+          "physically_released": false
+        },
+        "postchecks": {
+          "ok": 1638,
+          "tube_exit": 1
+        }
+      },
+      "current": {
+        "strict": true,
+        "status": "finished",
+        "clean": true,
+        "calls": 3,
+        "steps": 991,
+        "terminal_passed": 10,
+        "policy_s": 206.7,
+        "compensation": {
+          "model": 240,
+          "perception": 32,
+          "planning": 128,
+          "certificate": 2,
+          "staging_perception": 14,
+          "interaction_certificate": 8,
+          "contact_evidence": 1
+        },
+        "first_failed_segment": null,
+        "material": {
+          "bilateral_contact": true,
+          "physically_lifted": true,
+          "physically_released": true
+        },
+        "postchecks": {
+          "ok": 991
+        },
+        "observed_transfer": {
+          "close": 238,
+          "held": 248,
+          "opening": 615,
+          "separated": 676,
+          "withdrawn": 690,
+          "segments": 9,
+          "interception": {
+            "launch": 427,
+            "handoff": 573,
+            "error_m": 0.002992016174197621,
+            "review": 901,
+            "settled_steps": 40,
+            "reviewed_return": 981
+          },
+          "final_spread_m": 7.4580996953996065e-06
+        }
+      }
+    },
+    {
+      "gpu": 2,
+      "previous": {
+        "strict": false,
+        "status": "finished",
+        "clean": true,
+        "calls": 2,
+        "steps": 791,
+        "terminal_passed": 10,
+        "policy_s": 163.6,
+        "compensation": {
+          "model": 160,
+          "perception": 25,
+          "planning": 143,
+          "certificate": 1,
+          "staging_perception": 23,
+          "interaction_certificate": 1
+        },
+        "first_failed_segment": {
+          "time_step": 701,
+          "reason": "tube_exit"
+        },
+        "material": {
+          "bilateral_contact": true,
+          "physically_lifted": true,
+          "physically_released": false
+        },
+        "postchecks": {
+          "ok": 790,
+          "tube_exit": 1
+        }
+      },
+      "current": {
+        "strict": false,
+        "status": "finish_unconfirmed",
+        "clean": true,
+        "calls": 3,
+        "steps": 1296,
+        "terminal_passed": 10,
+        "policy_s": 267.8,
+        "compensation": {
+          "model": 240,
+          "perception": 35,
+          "planning": 140,
+          "certificate": 1,
+          "staging_perception": 71,
+          "interaction_certificate": 26
+        },
+        "first_failed_segment": {
+          "time_step": 1086,
+          "reason": "certificate_deadline"
+        },
+        "material": {
+          "bilateral_contact": true,
+          "physically_lifted": true,
+          "physically_released": false
+        },
+        "postchecks": {
+          "ok": 1296
+        }
+      }
+    },
+    {
+      "gpu": 4,
+      "previous": {
+        "strict": false,
+        "status": "unsafe_to_wait",
+        "clean": true,
+        "calls": 1,
+        "steps": 1602,
+        "terminal_passed": 0,
+        "policy_s": 371.0,
+        "compensation": {
+          "model": 80,
+          "perception": 26,
+          "planning": 698,
+          "certificate": 2,
+          "staging_perception": 49,
+          "interaction_certificate": 2
+        },
+        "first_failed_segment": null,
+        "material": {
+          "bilateral_contact": true,
+          "physically_lifted": true,
+          "physically_released": false
+        },
+        "postchecks": {
+          "ok": 1602
+        }
+      },
+      "current": {
+        "strict": true,
+        "status": "finished",
+        "clean": true,
+        "calls": 3,
+        "steps": 1499,
+        "terminal_passed": 10,
+        "policy_s": 297.9,
+        "compensation": {
+          "model": 240,
+          "perception": 30,
+          "planning": 120,
+          "certificate": 2,
+          "staging_perception": 60,
+          "interaction_certificate": 29,
+          "contact_evidence": 1
+        },
+        "first_failed_segment": null,
+        "material": {
+          "bilateral_contact": true,
+          "physically_lifted": true,
+          "physically_released": true
+        },
+        "postchecks": {
+          "ok": 1499
+        },
+        "observed_transfer": {
+          "close": 234,
+          "held": 244,
+          "opening": 1119,
+          "separated": 1184,
+          "withdrawn": 1198,
+          "segments": 9,
+          "interception": {
+            "launch": 418,
+            "handoff": 1077,
+            "error_m": 0.00251766120649061,
+            "review": 1409,
+            "settled_steps": 40,
+            "reviewed_return": 1489
+          },
+          "final_spread_m": 6.2557327325171075e-06
+        }
+      }
+    },
+    {
+      "gpu": 5,
+      "previous": {
+        "strict": false,
+        "status": "unsafe_to_wait",
+        "clean": true,
+        "calls": 1,
+        "steps": 1012,
+        "terminal_passed": 0,
+        "policy_s": 240.0,
+        "compensation": {
+          "model": 80,
+          "perception": 28,
+          "planning": 502,
+          "certificate": 1,
+          "staging_perception": 22,
+          "interaction_certificate": 1
+        },
+        "first_failed_segment": null,
+        "material": {
+          "bilateral_contact": true,
+          "physically_lifted": true,
+          "physically_released": false
+        },
+        "postchecks": {
+          "ok": 1012
+        }
+      },
+      "current": {
+        "strict": false,
+        "status": "finish_unconfirmed",
+        "clean": true,
+        "calls": 3,
+        "steps": 1638,
+        "terminal_passed": 10,
+        "policy_s": 323.1,
+        "compensation": {
+          "model": 240,
+          "perception": 31,
+          "planning": 133,
+          "certificate": 3,
+          "staging_perception": 80,
+          "interaction_certificate": 45,
+          "contact_evidence": 1,
+          "contact_certificate": 17
+        },
+        "first_failed_segment": {
+          "time_step": 1428,
+          "reason": "interaction_window"
+        },
+        "material": {
+          "bilateral_contact": true,
+          "physically_lifted": true,
+          "physically_released": false
+        },
+        "postchecks": {
+          "ok": 1638
+        }
+      }
+    }
+  ]
+}

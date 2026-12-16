@@ -1,0 +1,621 @@
+{
+  "sources": {
+    "v1": {
+      "commit": "e8c27b933e8427cbc830c73b18b79ab6c376bf02",
+      "matched_blobs": 246,
+      "comparison_source_sha256": "90f83c4888a54e30cf8ba00646ef75752f4c5057f49590d2376688958b2d1b7f"
+    },
+    "robolab": {
+      "commit": "5f476d5b87aaf194e529b805cfc941add8d0cec1",
+      "src_manifest_sha256": "c9dfc26a695294b5bed1ad92065f782f69ec84bfcbe1dfe9feefe51ec144bf54",
+      "matched_files": 126,
+      "flags": [
+        "F0",
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F7",
+        "F8",
+        "F9",
+        "P1",
+        "P2",
+        "T1"
+      ],
+      "params_sha256": "698630dabbebf939c6da0b70392cef246be7bfd6f66188efd931940a5e62e917",
+      "matching_episode_headers": 37
+    },
+    "libero": {
+      "commit": "40121bdeb37e38ff9d094c42c2fecf109b18741e",
+      "runtime_sha256": "a16c8b25cc76001a6f1ca0b805aae5725f52bec9ae18cb5ddcb8fb6d4afa995e",
+      "benchmark_commit": "9225d77bb53d17751581d8196d4b8db939b3ac35",
+      "checkout": "1eee05ba85fbe8f54c4836dbfbe95ab007e3341c"
+    },
+    "dynamic": {
+      "commit": "c0c49296691f9eecb41484a0290c65890c853a3f"
+    }
+  },
+  "inventories": {
+    "libero": {
+      "files": 6210,
+      "inventory_sha256": "e692928babfa5e6d6f46fad499fe26becc753111a8e4bc12db59153d2810f5a6"
+    },
+    "dynamic": {
+      "files": 136,
+      "inventory_sha256": "f764b115ec311f015df7ef8f6084768b9bc016059e643c262e50f94820afe736"
+    },
+    "robolab": {
+      "files": 4327,
+      "inventory_sha256": "a192eb670a03d673dd7281b073f9c070bb1d6bdcb0e1aa965a35660eb0b2cbd8"
+    }
+  },
+  "cases": {
+    "libero": [
+      [
+        "t00",
+        0
+      ],
+      [
+        "t01",
+        0
+      ],
+      [
+        "t02",
+        0
+      ],
+      [
+        "t03",
+        0
+      ],
+      [
+        "t04",
+        0
+      ],
+      [
+        "t05",
+        0
+      ],
+      [
+        "t06",
+        0
+      ],
+      [
+        "t07",
+        0
+      ],
+      [
+        "t08",
+        0
+      ],
+      [
+        "t09",
+        0
+      ],
+      [
+        "t00",
+        1
+      ],
+      [
+        "t01",
+        1
+      ],
+      [
+        "t02",
+        1
+      ],
+      [
+        "t03",
+        1
+      ],
+      [
+        "t04",
+        1
+      ],
+      [
+        "t05",
+        1
+      ],
+      [
+        "t06",
+        1
+      ],
+      [
+        "t07",
+        1
+      ],
+      [
+        "t08",
+        1
+      ],
+      [
+        "t09",
+        1
+      ],
+      [
+        "t00",
+        2
+      ],
+      [
+        "t01",
+        2
+      ],
+      [
+        "t02",
+        2
+      ],
+      [
+        "t03",
+        2
+      ],
+      [
+        "t04",
+        2
+      ],
+      [
+        "t05",
+        2
+      ],
+      [
+        "t06",
+        2
+      ],
+      [
+        "t07",
+        2
+      ],
+      [
+        "t08",
+        2
+      ],
+      [
+        "t09",
+        2
+      ],
+      [
+        "t00",
+        3
+      ],
+      [
+        "t01",
+        3
+      ],
+      [
+        "t02",
+        3
+      ],
+      [
+        "t03",
+        3
+      ],
+      [
+        "t04",
+        3
+      ],
+      [
+        "t05",
+        3
+      ],
+      [
+        "t06",
+        3
+      ],
+      [
+        "t07",
+        3
+      ],
+      [
+        "t08",
+        3
+      ],
+      [
+        "t09",
+        3
+      ],
+      [
+        "t00",
+        4
+      ],
+      [
+        "t01",
+        4
+      ],
+      [
+        "t02",
+        4
+      ],
+      [
+        "t03",
+        4
+      ],
+      [
+        "t04",
+        4
+      ],
+      [
+        "t05",
+        4
+      ],
+      [
+        "t06",
+        4
+      ],
+      [
+        "t07",
+        4
+      ],
+      [
+        "t08",
+        4
+      ],
+      [
+        "t09",
+        4
+      ],
+      [
+        "t00",
+        5
+      ],
+      [
+        "t01",
+        5
+      ],
+      [
+        "t02",
+        5
+      ],
+      [
+        "t03",
+        5
+      ],
+      [
+        "t04",
+        5
+      ],
+      [
+        "t05",
+        5
+      ],
+      [
+        "t06",
+        5
+      ],
+      [
+        "t07",
+        5
+      ],
+      [
+        "t08",
+        5
+      ],
+      [
+        "t09",
+        5
+      ],
+      [
+        "t00",
+        6
+      ],
+      [
+        "t01",
+        6
+      ],
+      [
+        "t02",
+        6
+      ],
+      [
+        "t03",
+        6
+      ],
+      [
+        "t04",
+        6
+      ],
+      [
+        "t05",
+        6
+      ],
+      [
+        "t06",
+        6
+      ],
+      [
+        "t07",
+        6
+      ],
+      [
+        "t08",
+        6
+      ],
+      [
+        "t09",
+        6
+      ],
+      [
+        "t00",
+        7
+      ],
+      [
+        "t01",
+        7
+      ],
+      [
+        "t02",
+        7
+      ],
+      [
+        "t03",
+        7
+      ],
+      [
+        "t04",
+        7
+      ],
+      [
+        "t05",
+        7
+      ],
+      [
+        "t06",
+        7
+      ],
+      [
+        "t07",
+        7
+      ],
+      [
+        "t08",
+        7
+      ],
+      [
+        "t09",
+        7
+      ],
+      [
+        "t00",
+        8
+      ],
+      [
+        "t01",
+        8
+      ],
+      [
+        "t02",
+        8
+      ],
+      [
+        "t03",
+        8
+      ],
+      [
+        "t04",
+        8
+      ],
+      [
+        "t05",
+        8
+      ],
+      [
+        "t06",
+        8
+      ],
+      [
+        "t07",
+        8
+      ],
+      [
+        "t08",
+        8
+      ],
+      [
+        "t09",
+        8
+      ],
+      [
+        "t00",
+        9
+      ],
+      [
+        "t01",
+        9
+      ],
+      [
+        "t02",
+        9
+      ],
+      [
+        "t03",
+        9
+      ],
+      [
+        "t04",
+        9
+      ],
+      [
+        "t05",
+        9
+      ],
+      [
+        "t06",
+        9
+      ],
+      [
+        "t07",
+        9
+      ],
+      [
+        "t08",
+        9
+      ],
+      [
+        "t09",
+        9
+      ]
+    ],
+    "dynamic": [
+      {
+        "arm": "baseline",
+        "commit": "493a63b",
+        "frozen_build": "a1fb99ac81d32b49",
+        "recert": false,
+        "init": 0
+      },
+      {
+        "arm": "p0",
+        "commit": "a038187",
+        "frozen_build": "2461ec50c6ecbfdd",
+        "recert": false,
+        "init": 0
+      },
+      {
+        "arm": "p0_p1",
+        "commit": "61e3dec",
+        "frozen_build": "00f817ac47c9a08e",
+        "recert": false,
+        "init": 0
+      },
+      {
+        "arm": "p0_p1_p2",
+        "commit": "c0c4929",
+        "frozen_build": "386efef6aa673df7",
+        "recert": false,
+        "init": 0
+      },
+      {
+        "arm": "p0_p1_p2_recert",
+        "commit": "c0c4929",
+        "frozen_build": "386efef6aa673df7",
+        "recert": true,
+        "init": 0
+      }
+    ],
+    "robolab": {
+      "reg-C": {
+        "num_runs": 1,
+        "seed": 0,
+        "instruction_type": "default",
+        "model": "gpt-6.2-astra",
+        "effort": "high",
+        "max_calls": 0,
+        "max_wall": 0.0,
+        "video_mode": "all",
+        "tasks": [
+          "BagelsOnPlateTask",
+          "BananaInBowlTask",
+          "ElectronicsInBinTask",
+          "FoodPacking1CansTask",
+          "FoodPacking3BoxesTask",
+          "FoodPackingByColorTask",
+          "JugsOnShelfTask",
+          "MustardAboveRaisinTask",
+          "OneBottleOnShelfTask",
+          "PickGlassesTask",
+          "PickOrangeObjectTask",
+          "PutMugsOnShelfTask",
+          "PutTwoMugsOnShelfTask",
+          "RedItemsInBinTask",
+          "ReorientRedMugTask",
+          "RubiksCubeBehindBowlTask",
+          "Stack3RubiksCubeTask",
+          "StackWhiteMugsTask",
+          "TakeMugsOffOfShelfTask",
+          "ToolOrganizationTask",
+          "WhiteMugInCenterOfTableTask",
+          "WhiteMugsInBinTask",
+          "WoodSpatulaToBowlTask",
+          "YellowAndWhiteObjectsInBinTask"
+        ],
+        "harness_version": "v9",
+        "v9_flags": [
+          "F0",
+          "F1",
+          "F2",
+          "F3",
+          "F4",
+          "F5",
+          "F7",
+          "F8",
+          "F9",
+          "P1",
+          "P2",
+          "T1"
+        ]
+      },
+      "val13-C": {
+        "effort": "high",
+        "harness_version": "v9",
+        "init_pose_noise": [
+          0.02,
+          0.0
+        ],
+        "instruction_type": "default",
+        "max_calls": 0,
+        "max_wall": 0.0,
+        "model": "gpt-6.2-astra",
+        "num_runs": 1,
+        "seed": 13,
+        "tasks": [
+          "BowlInBinTask",
+          "LargerObjectRaisinBoxInBinTask",
+          "MustardInLeftBinTask",
+          "MustardInRightBinTask",
+          "SauceBottlesCrateTask",
+          "SmallerObjectButterInBinTask"
+        ],
+        "v9_flags": [
+          "F0",
+          "F1",
+          "F2",
+          "F3",
+          "F4",
+          "F5",
+          "F7",
+          "F8",
+          "F9",
+          "P1",
+          "P2",
+          "T1"
+        ],
+        "video_mode": "all"
+      },
+      "val29-C": {
+        "effort": "high",
+        "harness_version": "v9",
+        "init_pose_noise": [
+          0.02,
+          0.0
+        ],
+        "instruction_type": "default",
+        "max_calls": 0,
+        "max_wall": 0.0,
+        "model": "gpt-6.2-astra",
+        "num_runs": 1,
+        "seed": 29,
+        "tasks": [
+          "BowlInBinTask",
+          "LargerObjectRaisinBoxInBinTask",
+          "MustardInLeftBinTask",
+          "MustardInRightBinTask",
+          "SauceBottlesCrateTask",
+          "SmallerObjectButterInBinTask"
+        ],
+        "v9_flags": [
+          "F0",
+          "F1",
+          "F2",
+          "F3",
+          "F4",
+          "F5",
+          "F7",
+          "F8",
+          "F9",
+          "P1",
+          "P2",
+          "T1"
+        ],
+        "video_mode": "all"
+      }
+    }
+  }
+}

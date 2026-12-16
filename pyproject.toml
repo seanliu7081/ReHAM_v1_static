@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reham-v1"
+version = "1.0.0"
+description = "One calibrated manipulation agent with Panda and DROID adapters"
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = ["numpy", "scipy", "torch", "torchvision", "opencv-python", "Pillow", "PyJWT[crypto]"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+panda = ["mujoco", "robosuite", "numba", "triton"]
+droid = ["trimesh", "rtree", "gymnasium", "h5py"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["reham*", "traceplan*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "third_party/Libero10-Collision", "third_party/RoboLab", "third_party/sam3"]

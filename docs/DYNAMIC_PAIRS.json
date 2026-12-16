@@ -1,0 +1,1275 @@
+{
+  "belt_pick_init0": {
+    "previous": {
+      "strict": false,
+      "status": "finished",
+      "stable": false,
+      "clean": true,
+      "calls": 2,
+      "steps": 1236,
+      "terminal": 10,
+      "terminal_passed": 10,
+      "policy_stopped": false,
+      "policy_finished": true,
+      "failed_terminal_post": null,
+      "compensation": {
+        "model": 160,
+        "perception": 28,
+        "planning": 433,
+        "certificate": 3,
+        "staging_perception": 67,
+        "interaction_certificate": 5
+      },
+      "policy_s": 240.3,
+      "replay_sha256": "f3499112609d9376419c5c1599c5824fa57b6d78aba4d57d298ee9cd223cfe38",
+      "policy_sha256": null,
+      "driver_sha256": null,
+      "adapter_sha256": null,
+      "detector_assets": null,
+      "first_failed_segment": {
+        "time_step": 1146,
+        "reason": "interaction_window"
+      },
+      "solver_ms": [
+        179.60788682103157,
+        151.83193143457174,
+        167.68510453402996,
+        163.11004105955362,
+        149.84392561018467,
+        142.84260664135218,
+        136.68112829327583,
+        142.06471387296915,
+        144.5510797202587,
+        136.18230633437634,
+        139.06031474471092,
+        144.6069199591875,
+        134.0019702911377,
+        133.58130026608706,
+        150.58099757879972,
+        133.56951996684074,
+        136.29538845270872,
+        137.34509982168674,
+        132.50282686203718,
+        140.09284786880016,
+        146.18689473718405,
+        137.32415065169334,
+        142.47892517596483,
+        142.70244538784027,
+        166.01759009063244,
+        572.3419142886996,
+        164.99189753085375,
+        498.5726708546281,
+        173.34331944584846,
+        1056.6491978242993,
+        178.8908764719963,
+        544.738169759512,
+        151.82985085994005,
+        152.32492331415415,
+        141.83319360017776,
+        139.12551570683718,
+        131.27875421196222,
+        146.6909870505333,
+        137.63945177197456,
+        138.65829445421696,
+        136.52414828538895,
+        142.77082588523626,
+        153.45866419374943,
+        148.1561902910471,
+        143.57528928667307,
+        151.11324936151505,
+        141.9689441099763,
+        166.26388020813465,
+        541.7873822152615,
+        163.13953325152397,
+        935.0925153121352,
+        175.09082611650229,
+        629.6747969463468,
+        164.10058457404375,
+        1127.8164610266685
+      ],
+      "material": {
+        "bilateral_contact": false,
+        "physically_lifted": false,
+        "physically_released": false
+      },
+      "build": "e523cdb58cefb155",
+      "contracts": 2,
+      "evidence": "build, replay digest, contracts, actuator audit and aggregate clock only",
+      "gpu": 3,
+      "trace_budget_ms": 10000.0,
+      "postchecks": {
+        "ok": 1236
+      }
+    },
+    "current": {
+      "strict": false,
+      "status": "finished",
+      "stable": false,
+      "clean": true,
+      "calls": 3,
+      "steps": 824,
+      "terminal": 10,
+      "terminal_passed": 10,
+      "policy_stopped": false,
+      "policy_finished": true,
+      "failed_terminal_post": null,
+      "compensation": {
+        "model": 240,
+        "perception": 33,
+        "planning": 172,
+        "certificate": 1,
+        "staging_perception": 12,
+        "interaction_certificate": 3,
+        "staging_search": 1
+      },
+      "policy_s": 161.9,
+      "replay_sha256": "5fe89e73004dd1cfafb1462d2a343d113379ce65c03ee3de6e3bc0e03bac8701",
+      "policy_sha256": "24bcf74eeaae3964e1ca581655124b66e309966a12819e09ae674f31a102c237",
+      "driver_sha256": "49e585940350f29f9c894d7eb3519edbf16fe4c38581bb86e94c6758eefcdb4e",
+      "adapter_sha256": "585278629635db3a0d57b15d58c3a97165ef303d318cdfdd972654be7aea4f3c",
+      "detector_assets": {
+        "checkpoint_sha256": "0567debeec80ba4ac6369540c6c248025283cb3ff2b92827509e57e2b3541cb6",
+        "checkpoint_bytes": 3502755717,
+        "tokenizer_sha256": "924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a",
+        "detector_source_sha256": "46445dc9bf7af7f967a041cdec4d10cf378de12fcef3d15f8d7d588c2a97df24",
+        "confidence_threshold": 0.2
+      },
+      "first_failed_segment": {
+        "time_step": 532,
+        "reason": "certificate_deadline"
+      },
+      "solver_ms": [
+        253.09917517006397,
+        160.82132793962955,
+        158.89184270054102,
+        164.81794975697994,
+        148.74709583818913,
+        269.93687357753515
+      ],
+      "material": {
+        "bilateral_contact": false,
+        "physically_lifted": false,
+        "physically_released": false
+      },
+      "gate_timing_ms": {
+        "samples": 814,
+        "admission": {
+          "p50": 30.4752,
+          "p95": 36.6943
+        },
+        "transport": {
+          "p50": 14.7308,
+          "p95": 16.1961
+        },
+        "postcheck": {
+          "p50": 5.3761,
+          "p95": 480.3625
+        },
+        "checks": {
+          "p50": 36.6565,
+          "p95": 508.1518
+        },
+        "total": {
+          "p50": 51.6243,
+          "p95": 522.592
+        }
+      },
+      "build": "ce98b5ebff67e8e5",
+      "contracts": 3,
+      "evidence": "build, session, archived replies, contracts, actuator audit and per-step clock",
+      "gpu": 3,
+      "trace_budget_ms": 10000.0,
+      "postchecks": {
+        "ok": 824
+      }
+    }
+  },
+  "belt_pick_init1": {
+    "previous": {
+      "strict": false,
+      "status": "finished",
+      "stable": false,
+      "clean": true,
+      "calls": 2,
+      "steps": 1184,
+      "terminal": 10,
+      "terminal_passed": 10,
+      "policy_stopped": false,
+      "policy_finished": true,
+      "failed_terminal_post": null,
+      "compensation": {
+        "model": 160,
+        "perception": 26,
+        "planning": 272,
+        "staging_perception": 62,
+        "interaction_certificate": 4,
+        "certificate": 2
+      },
+      "policy_s": 201.9,
+      "replay_sha256": "fd5a854aa43d8865a60e779fec32af11e45fc67aa984a94299a8217a04db1e68",
+      "policy_sha256": null,
+      "driver_sha256": null,
+      "adapter_sha256": null,
+      "detector_assets": null,
+      "first_failed_segment": {
+        "time_step": 1094,
+        "reason": "interaction_window"
+      },
+      "solver_ms": [
+        167.34684072434902,
+        166.61263071000576,
+        183.97917039692402,
+        545.9946310147643,
+        179.89598866552114,
+        562.0023552328348,
+        173.83217066526413,
+        959.3412270769477,
+        142.9103361442685,
+        152.2166719660163,
+        145.022202283144,
+        150.67741740494967,
+        148.55961222201586,
+        144.9351217597723,
+        143.97140964865685,
+        139.37779609113932,
+        131.5208151936531,
+        132.9644490033388,
+        138.33257276564837,
+        139.4966971129179,
+        132.00394622981548,
+        150.88936779648066,
+        154.47916835546494,
+        148.28714169561863,
+        153.71922682970762,
+        146.99167758226395,
+        172.1497168764472,
+        656.2237795442343,
+        177.84418258816004,
+        644.3964373320341
+      ],
+      "material": {
+        "bilateral_contact": false,
+        "physically_lifted": false,
+        "physically_released": false
+      },
+      "build": "e523cdb58cefb155",
+      "contracts": 2,
+      "evidence": "build, replay digest, contracts, actuator audit and aggregate clock only",
+      "gpu": 1,
+      "trace_budget_ms": 10000.0,
+      "postchecks": {
+        "ok": 1184
+      }
+    },
+    "current": {
+      "strict": false,
+      "status": "finished",
+      "stable": false,
+      "clean": true,
+      "calls": 2,
+      "steps": 238,
+      "terminal": 10,
+      "terminal_passed": 10,
+      "policy_stopped": false,
+      "policy_finished": true,
+      "failed_terminal_post": null,
+      "compensation": {
+        "model": 160,
+        "perception": 25,
+        "planning": 43
+      },
+      "policy_s": 46.9,
+      "replay_sha256": "58e8041039778c55b9316d7b6963535b23a2194bcc9e3d848b3264c1b1dd5ca5",
+      "policy_sha256": "24bcf74eeaae3964e1ca581655124b66e309966a12819e09ae674f31a102c237",
+      "driver_sha256": "49e585940350f29f9c894d7eb3519edbf16fe4c38581bb86e94c6758eefcdb4e",
+      "adapter_sha256": "585278629635db3a0d57b15d58c3a97165ef303d318cdfdd972654be7aea4f3c",
+      "detector_assets": {
+        "checkpoint_sha256": "0567debeec80ba4ac6369540c6c248025283cb3ff2b92827509e57e2b3541cb6",
+        "checkpoint_bytes": 3502755717,
+        "tokenizer_sha256": "924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a",
+        "detector_source_sha256": "46445dc9bf7af7f967a041cdec4d10cf378de12fcef3d15f8d7d588c2a97df24",
+        "confidence_threshold": 0.2
+      },
+      "first_failed_segment": {
+        "time_step": 148,
+        "reason": "expired_prediction"
+      },
+      "solver_ms": [
+        239.76644966751337
+      ],
+      "material": {
+        "bilateral_contact": false,
+        "physically_lifted": false,
+        "physically_released": false
+      },
+      "gate_timing_ms": {
+        "samples": 228,
+        "admission": {
+          "p50": 30.1557,
+          "p95": 31.9035
+        },
+        "transport": {
+          "p50": 14.1422,
+          "p95": 15.3938
+        },
+        "postcheck": {
+          "p50": 5.1838,
+          "p95": 361.5564
+        },
+        "checks": {
+          "p50": 35.779,
+          "p95": 392.7822
+        },
+        "total": {
+          "p50": 49.9376,
+          "p95": 406.6048
+        }
+      },
+      "build": "ce98b5ebff67e8e5",
+      "contracts": 2,
+      "evidence": "build, session, archived replies, contracts, actuator audit and per-step clock",
+      "gpu": 1,
+      "trace_budget_ms": 10000.0,
+      "postchecks": {
+        "ok": 238
+      }
+    }
+  },
+  "belt_pick_init2": {
+    "previous": {
+      "strict": false,
+      "status": "unsafe_to_wait",
+      "stable": false,
+      "clean": true,
+      "calls": 1,
+      "steps": 95,
+      "terminal": 0,
+      "terminal_passed": 0,
+      "policy_stopped": true,
+      "policy_finished": false,
+      "failed_terminal_post": null,
+      "compensation": {
+        "model": 80,
+        "perception": 15
+      },
+      "policy_s": 29.9,
+      "replay_sha256": "46bc8833af54a233ec305ccf04e9ab49a00439fb492f74bdb7f4b2be5fa725b6",
+      "policy_sha256": null,
+      "driver_sha256": null,
+      "adapter_sha256": null,
+      "detector_assets": null,
+      "first_failed_segment": null,
+      "solver_ms": [],
+      "material": {
+        "bilateral_contact": false,
+        "physically_lifted": false,
+        "physically_released": false
+      },
+      "build": "e523cdb58cefb155",
+      "contracts": 0,
+      "evidence": "build, replay digest, contracts, actuator audit and aggregate clock only",
+      "gpu": 4,
+      "trace_budget_ms": 10000.0,
+      "postchecks": {
+        "ok": 95
+      }
+    },
+    "current": {
+      "strict": false,
+      "status": "unsafe_to_wait",
+      "stable": false,
+      "clean": true,
+      "calls": 1,
+      "steps": 95,
+      "terminal": 0,
+      "terminal_passed": 0,
+      "policy_stopped": true,
+      "policy_finished": false,
+      "failed_terminal_post": null,
+      "compensation": {
+        "model": 80,
+        "perception": 15
+      },
+      "policy_s": 30.7,
+      "replay_sha256": "7da133e0e7bcd7869fa8201ce8d9675a7ceb9db7abe54d1bb266611f953f9b0a",
+      "policy_sha256": "24bcf74eeaae3964e1ca581655124b66e309966a12819e09ae674f31a102c237",
+      "driver_sha256": "49e585940350f29f9c894d7eb3519edbf16fe4c38581bb86e94c6758eefcdb4e",
+      "adapter_sha256": "585278629635db3a0d57b15d58c3a97165ef303d318cdfdd972654be7aea4f3c",
+      "detector_assets": {
+        "checkpoint_sha256": "0567debeec80ba4ac6369540c6c248025283cb3ff2b92827509e57e2b3541cb6",
+        "checkpoint_bytes": 3502755717,
+        "tokenizer_sha256": "924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a",
+        "detector_source_sha256": "46445dc9bf7af7f967a041cdec4d10cf378de12fcef3d15f8d7d588c2a97df24",
+        "confidence_threshold": 0.2
+      },
+      "first_failed_segment": null,
+      "solver_ms": [],
+      "material": {
+        "bilateral_contact": false,
+        "physically_lifted": false,
+        "physically_released": false
+      },
+      "gate_timing_ms": {
+        "samples": 95,
+        "admission": {
+          "p50": 23.8127,
+          "p95": 246.6545
+        },
+        "transport": {
+          "p50": 14.2762,
+          "p95": 15.4566
+        },
+        "postcheck": {
+          "p50": 7.432,
+          "p95": 352.6504
+        },
+        "checks": {
+          "p50": 37.6842,
+          "p95": 570.9775
+        },
+        "total": {
+          "p50": 53.3525,
+          "p95": 584.955
+        }
+      },
+      "build": "ce98b5ebff67e8e5",
+      "contracts": 0,
+      "evidence": "build, session, archived replies, contracts, actuator audit and per-step clock",
+      "gpu": 4,
+      "trace_budget_ms": 10000.0,
+      "postchecks": {
+        "ok": 95
+      }
+    }
+  },
+  "belt_place_init0": {
+    "previous": {
+      "strict": false,
+      "status": "unsafe_to_wait",
+      "stable": false,
+      "clean": true,
+      "calls": 1,
+      "steps": 608,
+      "terminal": 0,
+      "terminal_passed": 0,
+      "policy_stopped": true,
+      "policy_finished": false,
+      "failed_terminal_post": null,
+      "compensation": {
+        "model": 80,
+        "perception": 29,
+        "planning": 117,
+        "certificate": 1,
+        "staging_perception": 25,
+        "interaction_certificate": 1
+      },
+      "policy_s": 130.6,
+      "replay_sha256": "5b2f97d40265e74c0a6f93a5a2cad4ae9e66a50a36afa010722a5f9904798116",
+      "policy_sha256": null,
+      "driver_sha256": null,
+      "adapter_sha256": null,
+      "detector_assets": null,
+      "first_failed_segment": null,
+      "solver_ms": [
+        180.2039546892047,
+        252.26395577192307,
+        2055.8754727244377,
+        151.96862537413836,
+        61.6224929690361
+      ],
+      "material": {
+        "bilateral_contact": true,
+        "physically_lifted": true,
+        "physically_released": false
+      },
+      "build": "e523cdb58cefb155",
+      "contracts": 1,
+      "evidence": "build, replay digest, contracts, actuator audit and aggregate clock only",
+      "gpu": 1,
+      "trace_budget_ms": 10000.0,
+      "postchecks": {
+        "ok": 608
+      }
+    },
+    "current": {
+      "strict": false,
+      "status": "finish_unconfirmed",
+      "stable": false,
+      "clean": true,
+      "calls": 3,
+      "steps": 1597,
+      "terminal": 10,
+      "terminal_passed": 10,
+      "policy_stopped": false,
+      "policy_finished": false,
+      "failed_terminal_post": null,
+      "compensation": {
+        "model": 240,
+        "perception": 31,
+        "planning": 125,
+        "certificate": 2,
+        "staging_perception": 71,
+        "interaction_certificate": 45,
+        "contact_evidence": 6
+      },
+      "policy_s": 315.7,
+      "replay_sha256": "8b68449545f86029e825147175247b6394277df136f9f43d3535406c5b03dc7a",
+      "policy_sha256": "24bcf74eeaae3964e1ca581655124b66e309966a12819e09ae674f31a102c237",
+      "driver_sha256": "49e585940350f29f9c894d7eb3519edbf16fe4c38581bb86e94c6758eefcdb4e",
+      "adapter_sha256": "585278629635db3a0d57b15d58c3a97165ef303d318cdfdd972654be7aea4f3c",
+      "detector_assets": {
+        "checkpoint_sha256": "0567debeec80ba4ac6369540c6c248025283cb3ff2b92827509e57e2b3541cb6",
+        "checkpoint_bytes": 3502755717,
+        "tokenizer_sha256": "924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a",
+        "detector_source_sha256": "46445dc9bf7af7f967a041cdec4d10cf378de12fcef3d15f8d7d588c2a97df24",
+        "confidence_threshold": 0.2
+      },
+      "first_failed_segment": {
+        "time_step": 1387,
+        "reason": "certificate_deadline"
+      },
+      "solver_ms": [
+        233.60892944037914,
+        254.4740680605173,
+        1693.7620844691992
+      ],
+      "material": {
+        "bilateral_contact": true,
+        "physically_lifted": true,
+        "physically_released": false
+      },
+      "gate_timing_ms": {
+        "samples": 1587,
+        "admission": {
+          "p50": 25.635,
+          "p95": 28.3102
+        },
+        "transport": {
+          "p50": 17.8758,
+          "p95": 19.359
+        },
+        "postcheck": {
+          "p50": 5.3527,
+          "p95": 573.1642
+        },
+        "checks": {
+          "p50": 31.4996,
+          "p95": 599.6825
+        },
+        "total": {
+          "p50": 49.9142,
+          "p95": 617.6466
+        }
+      },
+      "build": "ce98b5ebff67e8e5",
+      "contracts": 3,
+      "evidence": "build, session, archived replies, contracts, actuator audit and per-step clock",
+      "gpu": 1,
+      "trace_budget_ms": 10000.0,
+      "postchecks": {
+        "ok": 1597
+      }
+    }
+  },
+  "belt_place_init1": {
+    "previous": {
+      "strict": false,
+      "status": "unsafe_to_wait",
+      "stable": false,
+      "clean": true,
+      "calls": 1,
+      "steps": 848,
+      "terminal": 0,
+      "terminal_passed": 0,
+      "policy_stopped": true,
+      "policy_finished": false,
+      "failed_terminal_post": null,
+      "compensation": {
+        "model": 80,
+        "perception": 32,
+        "planning": 123,
+        "certificate": 2,
+        "staging_perception": 0
+      },
+      "policy_s": 176.5,
+      "replay_sha256": "c58e4c5bdf818643b158bc34f5cc4cdc9e1fc3c3060732c11b58bfe2bc27e9f1",
+      "policy_sha256": null,
+      "driver_sha256": null,
+      "adapter_sha256": null,
+      "detector_assets": null,
+      "first_failed_segment": null,
+      "solver_ms": [
+        288.90028689056635,
+        248.55346512049437,
+        2149.784069508314,
+        159.22176465392113
+      ],
+      "material": {
+        "bilateral_contact": true,
+        "physically_lifted": true,
+        "physically_released": false
+      },
+      "build": "e523cdb58cefb155",
+      "contracts": 1,
+      "evidence": "build, replay digest, contracts, actuator audit and aggregate clock only",
+      "gpu": 3,
+      "trace_budget_ms": 10000.0,
+      "postchecks": {
+        "ok": 848
+      }
+    },
+    "current": {
+      "strict": false,
+      "status": "finish_unconfirmed",
+      "stable": false,
+      "clean": true,
+      "calls": 3,
+      "steps": 1011,
+      "terminal": 10,
+      "terminal_passed": 10,
+      "policy_stopped": false,
+      "policy_finished": false,
+      "failed_terminal_post": null,
+      "compensation": {
+        "model": 240,
+        "perception": 31,
+        "planning": 225,
+        "certificate": 2,
+        "staging_perception": 22,
+        "interaction_certificate": 2,
+        "staging_search": 1
+      },
+      "policy_s": 198.1,
+      "replay_sha256": "754f70682cbfa779cb0f5244f976d478e963f1e660d6f84178071d063e351ab5",
+      "policy_sha256": "24bcf74eeaae3964e1ca581655124b66e309966a12819e09ae674f31a102c237",
+      "driver_sha256": "49e585940350f29f9c894d7eb3519edbf16fe4c38581bb86e94c6758eefcdb4e",
+      "adapter_sha256": "585278629635db3a0d57b15d58c3a97165ef303d318cdfdd972654be7aea4f3c",
+      "detector_assets": {
+        "checkpoint_sha256": "0567debeec80ba4ac6369540c6c248025283cb3ff2b92827509e57e2b3541cb6",
+        "checkpoint_bytes": 3502755717,
+        "tokenizer_sha256": "924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a",
+        "detector_source_sha256": "46445dc9bf7af7f967a041cdec4d10cf378de12fcef3d15f8d7d588c2a97df24",
+        "confidence_threshold": 0.2
+      },
+      "first_failed_segment": {
+        "time_step": 801,
+        "reason": "certificate_deadline"
+      },
+      "solver_ms": [
+        210.68666968494654,
+        347.6551938802004,
+        595.9822498261929,
+        333.53599440306425,
+        237.56651673465967,
+        1867.3685127869248
+      ],
+      "material": {
+        "bilateral_contact": true,
+        "physically_lifted": true,
+        "physically_released": false
+      },
+      "gate_timing_ms": {
+        "samples": 1001,
+        "admission": {
+          "p50": 25.1449,
+          "p95": 28.7284
+        },
+        "transport": {
+          "p50": 17.4891,
+          "p95": 18.8504
+        },
+        "postcheck": {
+          "p50": 5.0743,
+          "p95": 511.312
+        },
+        "checks": {
+          "p50": 30.7733,
+          "p95": 538.3083
+        },
+        "total": {
+          "p50": 48.8312,
+          "p95": 555.4217
+        }
+      },
+      "build": "ce98b5ebff67e8e5",
+      "contracts": 3,
+      "evidence": "build, session, archived replies, contracts, actuator audit and per-step clock",
+      "gpu": 3,
+      "trace_budget_ms": 10000.0,
+      "postchecks": {
+        "ok": 1011
+      }
+    }
+  },
+  "belt_place_init2": {
+    "previous": {
+      "strict": false,
+      "status": "unsafe_to_wait",
+      "stable": false,
+      "clean": true,
+      "calls": 1,
+      "steps": 120,
+      "terminal": 0,
+      "terminal_passed": 0,
+      "policy_stopped": true,
+      "policy_finished": false,
+      "failed_terminal_post": null,
+      "compensation": {
+        "model": 80,
+        "perception": 24,
+        "planning": 16
+      },
+      "policy_s": 42.3,
+      "replay_sha256": "a088917f8cca2e7522f67e71e86ec4281516b7e5da8bafd4657cd0ffc10f2e71",
+      "policy_sha256": null,
+      "driver_sha256": null,
+      "adapter_sha256": null,
+      "detector_assets": null,
+      "first_failed_segment": null,
+      "solver_ms": [
+        193.90230625867844
+      ],
+      "material": {
+        "bilateral_contact": false,
+        "physically_lifted": false,
+        "physically_released": false
+      },
+      "build": "e523cdb58cefb155",
+      "contracts": 1,
+      "evidence": "build, replay digest, contracts, actuator audit and aggregate clock only",
+      "gpu": 5,
+      "trace_budget_ms": 10000.0,
+      "postchecks": {
+        "ok": 119,
+        "dynamic_obstacle_clearance": 1
+      }
+    },
+    "current": {
+      "strict": false,
+      "status": "unsafe_to_wait",
+      "stable": false,
+      "clean": true,
+      "calls": 1,
+      "steps": 115,
+      "terminal": 0,
+      "terminal_passed": 0,
+      "policy_stopped": true,
+      "policy_finished": false,
+      "failed_terminal_post": null,
+      "compensation": {
+        "model": 80,
+        "perception": 26,
+        "planning": 9
+      },
+      "policy_s": 39.4,
+      "replay_sha256": "fea4a66b4a05fbccd247c4e851f075be6e0c3bb4adf83206f842d6d072740291",
+      "policy_sha256": "24bcf74eeaae3964e1ca581655124b66e309966a12819e09ae674f31a102c237",
+      "driver_sha256": "49e585940350f29f9c894d7eb3519edbf16fe4c38581bb86e94c6758eefcdb4e",
+      "adapter_sha256": "585278629635db3a0d57b15d58c3a97165ef303d318cdfdd972654be7aea4f3c",
+      "detector_assets": {
+        "checkpoint_sha256": "0567debeec80ba4ac6369540c6c248025283cb3ff2b92827509e57e2b3541cb6",
+        "checkpoint_bytes": 3502755717,
+        "tokenizer_sha256": "924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a",
+        "detector_source_sha256": "46445dc9bf7af7f967a041cdec4d10cf378de12fcef3d15f8d7d588c2a97df24",
+        "confidence_threshold": 0.2
+      },
+      "first_failed_segment": {
+        "time_step": 115,
+        "reason": "dynamic_obstacle_clearance"
+      },
+      "solver_ms": [],
+      "material": {
+        "bilateral_contact": false,
+        "physically_lifted": false,
+        "physically_released": false
+      },
+      "gate_timing_ms": {
+        "samples": 115,
+        "admission": {
+          "p50": 17.5087,
+          "p95": 294.4368
+        },
+        "transport": {
+          "p50": 14.6606,
+          "p95": 16.3282
+        },
+        "postcheck": {
+          "p50": 18.2442,
+          "p95": 600.7542
+        },
+        "checks": {
+          "p50": 140.8173,
+          "p95": 749.7835
+        },
+        "total": {
+          "p50": 154.7941,
+          "p95": 765.1915
+        }
+      },
+      "build": "ce98b5ebff67e8e5",
+      "contracts": 1,
+      "evidence": "build, session, archived replies, contracts, actuator audit and per-step clock",
+      "gpu": 5,
+      "trace_budget_ms": 10000.0,
+      "postchecks": {
+        "ok": 115
+      }
+    }
+  },
+  "turntable_slot_init0": {
+    "previous": {
+      "strict": false,
+      "status": "finished",
+      "stable": false,
+      "clean": true,
+      "calls": 2,
+      "steps": 306,
+      "terminal": 10,
+      "terminal_passed": 10,
+      "policy_stopped": false,
+      "policy_finished": true,
+      "failed_terminal_post": null,
+      "compensation": {
+        "model": 160,
+        "perception": 22,
+        "planning": 22,
+        "certificate": 1
+      },
+      "policy_s": 89.9,
+      "replay_sha256": "16f4b3a7e7d0b51d0de1e3b8a3e77f263add29b76b1a761fc2acc14f7040b9dd",
+      "policy_sha256": null,
+      "driver_sha256": null,
+      "adapter_sha256": null,
+      "detector_assets": null,
+      "first_failed_segment": {
+        "time_step": 216,
+        "reason": "dynamic_obstacle_clearance"
+      },
+      "solver_ms": [
+        194.44850459694862
+      ],
+      "material": {
+        "bilateral_contact": false,
+        "physically_lifted": false,
+        "physically_released": false
+      },
+      "build": "e523cdb58cefb155",
+      "contracts": 2,
+      "evidence": "build, replay digest, contracts, actuator audit and aggregate clock only",
+      "gpu": 4,
+      "trace_budget_ms": 10000.0,
+      "postchecks": {
+        "ok": 306
+      }
+    },
+    "current": {
+      "strict": false,
+      "status": "unsafe_to_wait",
+      "stable": false,
+      "clean": true,
+      "calls": 2,
+      "steps": 262,
+      "terminal": 0,
+      "terminal_passed": 0,
+      "policy_stopped": true,
+      "policy_finished": false,
+      "failed_terminal_post": null,
+      "compensation": {
+        "model": 80,
+        "perception": 44,
+        "planning": 38,
+        "certificate": 1
+      },
+      "policy_s": 49.7,
+      "replay_sha256": "3a40d2e2d6e5ec6c097de830ed9d74131d347a6d4d81f520017e7213a798100d",
+      "policy_sha256": "24bcf74eeaae3964e1ca581655124b66e309966a12819e09ae674f31a102c237",
+      "driver_sha256": "49e585940350f29f9c894d7eb3519edbf16fe4c38581bb86e94c6758eefcdb4e",
+      "adapter_sha256": "585278629635db3a0d57b15d58c3a97165ef303d318cdfdd972654be7aea4f3c",
+      "detector_assets": {
+        "checkpoint_sha256": "0567debeec80ba4ac6369540c6c248025283cb3ff2b92827509e57e2b3541cb6",
+        "checkpoint_bytes": 3502755717,
+        "tokenizer_sha256": "924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a",
+        "detector_source_sha256": "46445dc9bf7af7f967a041cdec4d10cf378de12fcef3d15f8d7d588c2a97df24",
+        "confidence_threshold": 0.2
+      },
+      "first_failed_segment": {
+        "time_step": 262,
+        "reason": "obstacle_clearance"
+      },
+      "solver_ms": [
+        243.26852336525917
+      ],
+      "material": {
+        "bilateral_contact": true,
+        "physically_lifted": false,
+        "physically_released": false
+      },
+      "gate_timing_ms": {
+        "samples": 262,
+        "admission": {
+          "p50": 21.0354,
+          "p95": 26.2206
+        },
+        "transport": {
+          "p50": 15.8355,
+          "p95": 18.5136
+        },
+        "postcheck": {
+          "p50": 4.9399,
+          "p95": 310.5106
+        },
+        "checks": {
+          "p50": 28.3491,
+          "p95": 334.1105
+        },
+        "total": {
+          "p50": 44.2237,
+          "p95": 350.5422
+        }
+      },
+      "build": "ce98b5ebff67e8e5",
+      "contracts": 1,
+      "evidence": "build, session, archived replies, contracts, actuator audit and per-step clock",
+      "gpu": 4,
+      "trace_budget_ms": 10000.0,
+      "postchecks": {
+        "ok": 262
+      }
+    }
+  },
+  "ce1_move_stop_reach_init0": {
+    "previous": {
+      "strict": true,
+      "status": "finished",
+      "stable": true,
+      "clean": true,
+      "calls": 2,
+      "steps": 257,
+      "terminal": 10,
+      "terminal_passed": 10,
+      "policy_stopped": false,
+      "policy_finished": true,
+      "failed_terminal_post": null,
+      "compensation": {
+        "model": 160,
+        "perception": 26,
+        "planning": 26
+      },
+      "policy_s": 31.6,
+      "replay_sha256": "dde63fe45456595f322f02f58f7ea2870e25247b8405c3e098c5e0b2aaa2bffa",
+      "policy_sha256": null,
+      "driver_sha256": null,
+      "adapter_sha256": null,
+      "detector_assets": null,
+      "first_failed_segment": null,
+      "solver_ms": [
+        186.62965763360262
+      ],
+      "material": {
+        "bilateral_contact": false,
+        "physically_lifted": false,
+        "physically_released": false
+      },
+      "build": "e523cdb58cefb155",
+      "contracts": 2,
+      "evidence": "build, replay digest, contracts, actuator audit and aggregate clock only",
+      "gpu": 2,
+      "trace_budget_ms": 10000.0,
+      "postchecks": {
+        "ok": 257
+      }
+    },
+    "current": {
+      "strict": true,
+      "status": "finished",
+      "stable": true,
+      "clean": true,
+      "calls": 2,
+      "steps": 270,
+      "terminal": 10,
+      "terminal_passed": 10,
+      "policy_stopped": false,
+      "policy_finished": true,
+      "failed_terminal_post": null,
+      "compensation": {
+        "model": 160,
+        "perception": 23,
+        "planning": 41,
+        "certificate": 1
+      },
+      "policy_s": 35.4,
+      "replay_sha256": "eb01319f9e244bb1b40d949785c52845cf6ad6264d39523f4d7502a7f21e1788",
+      "policy_sha256": "24bcf74eeaae3964e1ca581655124b66e309966a12819e09ae674f31a102c237",
+      "driver_sha256": "49e585940350f29f9c894d7eb3519edbf16fe4c38581bb86e94c6758eefcdb4e",
+      "adapter_sha256": "585278629635db3a0d57b15d58c3a97165ef303d318cdfdd972654be7aea4f3c",
+      "detector_assets": {
+        "checkpoint_sha256": "0567debeec80ba4ac6369540c6c248025283cb3ff2b92827509e57e2b3541cb6",
+        "checkpoint_bytes": 3502755717,
+        "tokenizer_sha256": "924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a",
+        "detector_source_sha256": "46445dc9bf7af7f967a041cdec4d10cf378de12fcef3d15f8d7d588c2a97df24",
+        "confidence_threshold": 0.2
+      },
+      "first_failed_segment": null,
+      "solver_ms": [
+        208.1690551713109
+      ],
+      "material": {
+        "bilateral_contact": false,
+        "physically_lifted": false,
+        "physically_released": false
+      },
+      "gate_timing_ms": {
+        "samples": 260,
+        "admission": {
+          "p50": 23.3411,
+          "p95": 28.0791
+        },
+        "transport": {
+          "p50": 14.5062,
+          "p95": 15.6409
+        },
+        "postcheck": {
+          "p50": 7.5041,
+          "p95": 87.7782
+        },
+        "checks": {
+          "p50": 33.6473,
+          "p95": 113.4874
+        },
+        "total": {
+          "p50": 48.2299,
+          "p95": 128.6843
+        }
+      },
+      "build": "ce98b5ebff67e8e5",
+      "contracts": 2,
+      "evidence": "build, session, archived replies, contracts, actuator audit and per-step clock",
+      "gpu": 2,
+      "trace_budget_ms": 10000.0,
+      "postchecks": {
+        "ok": 270
+      }
+    }
+  },
+  "ce2_midflight": {
+    "previous": {
+      "strict": true,
+      "status": "finished",
+      "stable": true,
+      "clean": true,
+      "calls": 2,
+      "steps": 301,
+      "terminal": 10,
+      "terminal_passed": 10,
+      "policy_stopped": false,
+      "policy_finished": true,
+      "failed_terminal_post": null,
+      "compensation": {
+        "model": 160,
+        "perception": 31,
+        "planning": 49
+      },
+      "policy_s": 28.4,
+      "replay_sha256": "65034685933976337f1c13c3a1ba82473eca5686aadde5b2896d2439f7d0e0ae",
+      "policy_sha256": null,
+      "driver_sha256": null,
+      "adapter_sha256": null,
+      "detector_assets": null,
+      "first_failed_segment": null,
+      "solver_ms": [
+        160.49382369965315,
+        146.8242658302188
+      ],
+      "material": {
+        "bilateral_contact": false,
+        "physically_lifted": false,
+        "physically_released": false
+      },
+      "build": "e523cdb58cefb155",
+      "contracts": 2,
+      "evidence": "build, replay digest, contracts, actuator audit and aggregate clock only",
+      "gpu": 0,
+      "trace_budget_ms": 10000.0,
+      "postchecks": {
+        "ok": 301
+      }
+    },
+    "current": {
+      "strict": true,
+      "status": "finished",
+      "stable": true,
+      "clean": true,
+      "calls": 2,
+      "steps": 501,
+      "terminal": 10,
+      "terminal_passed": 10,
+      "policy_stopped": false,
+      "policy_finished": true,
+      "failed_terminal_post": null,
+      "compensation": {
+        "model": 160,
+        "perception": 146,
+        "planning": 115,
+        "certificate": 1
+      },
+      "policy_s": 40.9,
+      "replay_sha256": "4984cc6eecb8fb74b0b7433a76b81a762c210486b29669efb3e69cd8357dae29",
+      "policy_sha256": "24bcf74eeaae3964e1ca581655124b66e309966a12819e09ae674f31a102c237",
+      "driver_sha256": "49e585940350f29f9c894d7eb3519edbf16fe4c38581bb86e94c6758eefcdb4e",
+      "adapter_sha256": "585278629635db3a0d57b15d58c3a97165ef303d318cdfdd972654be7aea4f3c",
+      "detector_assets": {
+        "checkpoint_sha256": "0567debeec80ba4ac6369540c6c248025283cb3ff2b92827509e57e2b3541cb6",
+        "checkpoint_bytes": 3502755717,
+        "tokenizer_sha256": "924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a",
+        "detector_source_sha256": "46445dc9bf7af7f967a041cdec4d10cf378de12fcef3d15f8d7d588c2a97df24",
+        "confidence_threshold": 0.2
+      },
+      "first_failed_segment": null,
+      "solver_ms": [
+        286.17679327726364,
+        94.19623110443354,
+        198.4642194584012
+      ],
+      "material": {
+        "bilateral_contact": false,
+        "physically_lifted": false,
+        "physically_released": false
+      },
+      "gate_timing_ms": {
+        "samples": 491,
+        "admission": {
+          "p50": 4.58,
+          "p95": 20.1894
+        },
+        "transport": {
+          "p50": 14.0618,
+          "p95": 15.4561
+        },
+        "postcheck": {
+          "p50": 3.5914,
+          "p95": 64.9812
+        },
+        "checks": {
+          "p50": 16.9367,
+          "p95": 79.4199
+        },
+        "total": {
+          "p50": 31.9488,
+          "p95": 93.7955
+        }
+      },
+      "build": "ce98b5ebff67e8e5",
+      "contracts": 2,
+      "evidence": "build, session, archived replies, contracts, actuator audit and per-step clock",
+      "gpu": 0,
+      "trace_budget_ms": 10000.0,
+      "postchecks": {
+        "ok": 501
+      }
+    }
+  },
+  "ce3_elbow_crossing": {
+    "previous": {
+      "strict": true,
+      "status": "finished",
+      "stable": true,
+      "clean": true,
+      "calls": 2,
+      "steps": 71,
+      "terminal": 10,
+      "terminal_passed": 10,
+      "policy_stopped": false,
+      "policy_finished": true,
+      "failed_terminal_post": null,
+      "compensation": {
+        "perception": 11,
+        "planning": 16
+      },
+      "policy_s": 14.9,
+      "replay_sha256": "ba5c918fc7158d34e57d4ea9bca77770a7fa09755f7303851e4af33e9f492f13",
+      "policy_sha256": null,
+      "driver_sha256": null,
+      "adapter_sha256": null,
+      "detector_assets": null,
+      "first_failed_segment": null,
+      "solver_ms": [
+        176.87153071165085
+      ],
+      "material": {},
+      "build": "e523cdb58cefb155",
+      "contracts": 2,
+      "evidence": "build, replay digest, contracts, actuator audit and aggregate clock only",
+      "gpu": 0,
+      "trace_budget_ms": 10000.0,
+      "postchecks": {
+        "ok": 71
+      }
+    },
+    "current": {
+      "strict": true,
+      "status": "finished",
+      "stable": true,
+      "clean": true,
+      "calls": 2,
+      "steps": 152,
+      "terminal": 10,
+      "terminal_passed": 10,
+      "policy_stopped": false,
+      "policy_finished": true,
+      "failed_terminal_post": null,
+      "compensation": {
+        "planning": 82
+      },
+      "policy_s": 14.2,
+      "replay_sha256": "ba5c918fc7158d34e57d4ea9bca77770a7fa09755f7303851e4af33e9f492f13",
+      "policy_sha256": "24bcf74eeaae3964e1ca581655124b66e309966a12819e09ae674f31a102c237",
+      "driver_sha256": "49e585940350f29f9c894d7eb3519edbf16fe4c38581bb86e94c6758eefcdb4e",
+      "adapter_sha256": "585278629635db3a0d57b15d58c3a97165ef303d318cdfdd972654be7aea4f3c",
+      "detector_assets": {
+        "checkpoint_sha256": "0567debeec80ba4ac6369540c6c248025283cb3ff2b92827509e57e2b3541cb6",
+        "checkpoint_bytes": 3502755717,
+        "tokenizer_sha256": "924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a",
+        "detector_source_sha256": "46445dc9bf7af7f967a041cdec4d10cf378de12fcef3d15f8d7d588c2a97df24",
+        "confidence_threshold": 0.2
+      },
+      "first_failed_segment": null,
+      "solver_ms": [
+        259.1454591602087,
+        1398.4079277142882,
+        202.24540121853352
+      ],
+      "material": {},
+      "gate_timing_ms": {
+        "samples": 142,
+        "admission": {
+          "p50": 4.8312,
+          "p95": 7.5534
+        },
+        "transport": {
+          "p50": 13.0646,
+          "p95": 14.6714
+        },
+        "postcheck": {
+          "p50": 3.8037,
+          "p95": 49.6754
+        },
+        "checks": {
+          "p50": 8.8514,
+          "p95": 54.8562
+        },
+        "total": {
+          "p50": 22.2057,
+          "p95": 68.2746
+        }
+      },
+      "build": "ce98b5ebff67e8e5",
+      "contracts": 2,
+      "evidence": "build, session, archived replies, contracts, actuator audit and per-step clock",
+      "gpu": 0,
+      "trace_budget_ms": 10000.0,
+      "postchecks": {
+        "ok": 152
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "benchmark": "robolab120",
+  "robot": "droid",
+  "simulator": "isaaclab",
+  "step_owner": "host",
+  "control_hz": 15,
+  "terminal_observation_steps": 0,
+  "defaults": {"num-runs": 1, "seed": 0, "instruction-type": "default", "headless": true,
+               "max-calls": 0, "max-wall": 0, "trace-budget-ms": 10000}
+}

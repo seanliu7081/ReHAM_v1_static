@@ -1,0 +1,184 @@
+[
+  {
+    "step": 1996,
+    "segment": {
+      "object": "stove control",
+      "checkpoint": "none",
+      "candidates": [
+        {
+          "skill": "move_to_pose",
+          "profile": "contact",
+          "xyz_m": null,
+          "quaternion_wxyz": null,
+          "gripper": "keep",
+          "max_steps": 80,
+          "observation_after": false,
+          "route": null,
+          "anchor_id": "barrear",
+          "offset_xyz_m": [
+            0.0,
+            0.0,
+            0.028
+          ]
+        }
+      ],
+      "id": "segment_01",
+      "checkpoint_object": null
+    },
+    "result": {
+      "ok": true,
+      "reason": "arrived",
+      "actions": 58,
+      "position_error_m": 0.0011498484890823124,
+      "orientation_error_rad": 0.001108997134643123,
+      "candidate": 0,
+      "anchor_bindings": [
+        {
+          "candidate": 0,
+          "anchor_id": "barrear",
+          "offset_xyz_m": [
+            0.0,
+            0.0,
+            0.028
+          ],
+          "resolved_xyz_m": [
+            -0.20403323044750107,
+            0.20256604746659182,
+            0.9868996380955771
+          ]
+        }
+      ]
+    },
+    "robot_pose_wxyz": [
+      -0.203542021282439,
+      0.2036022762510527,
+      0.9869838699794372,
+      -0.0020443849421303813,
+      0.9896682620807027,
+      0.14325258752615735,
+      0.0055899630974274705,
+      0.9875048151408499
+    ]
+  },
+  {
+    "step": 2014,
+    "segment": {
+      "object": "stove control",
+      "checkpoint": "none",
+      "candidates": [
+        {
+          "skill": "move_to_pose",
+          "profile": "contact",
+          "xyz_m": null,
+          "quaternion_wxyz": null,
+          "gripper": "keep",
+          "max_steps": 80,
+          "observation_after": false,
+          "route": null,
+          "anchor_id": "barrear",
+          "offset_xyz_m": [
+            0.0,
+            0.0,
+            0.006
+          ]
+        }
+      ],
+      "id": "segment_02",
+      "checkpoint_object": null
+    },
+    "result": {
+      "ok": true,
+      "reason": "arrived",
+      "actions": 18,
+      "position_error_m": 0.001243605216078756,
+      "orientation_error_rad": 0.001279720540196131,
+      "candidate": 0,
+      "anchor_bindings": [
+        {
+          "candidate": 0,
+          "anchor_id": "barrear",
+          "offset_xyz_m": [
+            0.0,
+            0.0,
+            0.006
+          ],
+          "resolved_xyz_m": [
+            -0.20403323044750107,
+            0.20256604746659182,
+            0.9648996380955771
+          ]
+        }
+      ]
+    },
+    "robot_pose_wxyz": [
+      -0.20380991687466635,
+      0.202345249800985,
+      0.9661029391271185,
+      -0.002166571017472367,
+      0.9896054154376852,
+      0.14370059579686323,
+      0.005154267557957238,
+      0.9875049363950461
+    ]
+  },
+  {
+    "step": 2016,
+    "segment": {
+      "object": "stove control",
+      "checkpoint": "observe",
+      "candidates": [
+        {
+          "skill": "move_to_pose",
+          "profile": "contact",
+          "xyz_m": null,
+          "quaternion_wxyz": null,
+          "gripper": "keep",
+          "max_steps": 80,
+          "observation_after": false,
+          "route": null,
+          "anchor_id": "barrear",
+          "offset_xyz_m": [
+            0.0,
+            0.0,
+            -0.005
+          ]
+        }
+      ],
+      "id": "segment_03",
+      "checkpoint_object": "stove control"
+    },
+    "result": {
+      "ok": false,
+      "reason": "wrist_force_jump",
+      "actions": 2,
+      "delta_force_N": 45.43833473605376,
+      "candidate": 0,
+      "anchor_bindings": [
+        {
+          "candidate": 0,
+          "anchor_id": "barrear",
+          "offset_xyz_m": [
+            0.0,
+            0.0,
+            -0.005
+          ],
+          "resolved_xyz_m": [
+            -0.20403323044750107,
+            0.20256604746659182,
+            0.9538996380955771
+          ]
+        }
+      ]
+    },
+    "robot_pose_wxyz": [
+      -0.2039482138654058,
+      0.20247712315483224,
+      0.9641947188526448,
+      -0.002154119583582832,
+      0.9896141319618612,
+      0.14364401847679056,
+      0.005062168115659702,
+      0.9873774541735967
+    ]
+  }
+]
