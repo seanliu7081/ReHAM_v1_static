@@ -36,7 +36,7 @@
    - 触发时底层直接发 `q_now` 原地停住并返回 `workspace_bound`，物理上绝不可能砸桌或磕坏腕相机。
 2. **固件位置速度平滑档由 `--speed-pct` 参数控制（默认 `30`，即 30%）**
    - 启动参数暴露 `--speed-pct`（默认 `30`，整数 `1–100`），使能后直接下发松灵固件位置速度平滑模式：`MotionCtrl_2(0x01, 0x01, speed_pct, 0x00)`。
-   - 最大角速度与平滑加减速直接由固件兜底，驱动层不拦截大角度目标（既支持一键回 `q_home` / `180°` 换抓姿，也允许 6 轴正常跨过 `J5 ≈ 0°` 转腕，不人为制造工作区死区）。
+   - 最大角速度与平滑加减速直接由固件兜底，驱动层不拦截大角度目标（支持一键回 `q_home` 及 `180°` 对称换抓姿）。
 3. **安全停机策略：原地保位，严禁异常时无脑 `DisableArm`**
    - 人手旁备物理急停；软件报错、`Ctrl+C` 或护栏触发时，**一律向驱动发送当前实测关节角 `q_now` 原地驻留（`hold()`）**，绝不在 `finally` 中自动掉电卸力（防止悬空掉臂砸桌；实验结束后回卧姿或手扶稳再单独运行卸力脚本）。
 
@@ -81,8 +81,10 @@ RealSense D455 在桌面距离存在 `3–8 mm` 深度起伏、边缘飞点以�
    - 上层 `ReHAMSession` / `ExecutionEngine`（`execution/control.py`）对机器人执行器的契约只有三个核心动作接口：`observe(*frames)`、`_transit(goals, obj_name, ...)`、`_contact(candidate, R, p, obj_name)`（外加 `holds_object()`、`_at_stop(gap)`、`set_obstacles()`、`gripper_command`）；
    - **只复用**：`agent/*`、`perception/*`、`world/*`、`src/traceplan/*`、`execution/{engine,control,targets,handoff,held,observation,ownership}.py` 及约 20 处改成 `arm_dof=6` 的 `trace*.py / transit.py` 规划桥接；
    - **独立编写 `robots/piper_x/motion.py`（约 200 行）**：完全绕开 `servo.py`、`self_escape.py`、`limit_pin.py`、`recovery.py`、`contact_leash.py`、`close_gate.py` 等 3,500+ 行 7 轴仿真控制代码（在新独立真机仓 `ReHAM_v1_static_real` 中甚至可直接忽略/不加载 `robots/panda`、`robots/droid` 与上述 7 轴专属仿真模块）。
-1. **6 轴 IK 对称选解（允许正常跨过 `J5 ≈ 0°`）**
-   - PiPER-X 无第 7 轴冗余，对 `down<Yaw>` 抓取姿态自动生成允许的夹爪对称候选（平行夹爪天然支持 `Yaw` 与 `Yaw + 180°`），过滤掉超限位或自碰解后，直接选 **`||q - q_now||` 关节位移最小** 的连续解（走近路不绕冤枉路，同时允许连续跨过 `J5 ≈ 0°`）；无解直接返回 `no_path` 交回 Agent 调整抓点或偏置。
+1. **6 轴 IK 架构：终点求逆用 `BranchIK`（解析初值 + 数值精修），沿途跟踪用局部 DLS**
+   - PiPER-X 并非球腕，而是 `J2 ∥ J3 ∥ J4` 三平行轴 + `74.66 mm` 腕偏置结构（`q5 = 0°` 条件良好 `σ_min ≈ 0.41`；奇异区位于限位边缘 `q5 ≈ ±90°`、肘伸直 `q3 ≈ -162.6°` 及肩轴正上方）；
+   - **远端目标求逆（`solve_ik` / TRACE 终点与种子）**：直接复用 `piper_x/kinematics.py` 的 **`BranchIK`**（`PiperXModel(BranchIK)`，先列出最多 8 组解析分支跳过限位墙，再做数值精修，过滤超限、自碰与 `σ_min < 0.015` 近奇异解；对 `down<Yaw>` 同时评估平行夹爪 `Yaw` 与 `Yaw + 180°`，选 `||q - q_now||` 最小解），**不使用 7 轴随机撒点的 `ArmIK`**；
+   - **轨迹逐点展开（`trace_rollout`）与 `C` 段微步推进**：以当前实测/上一拍关节角 `q` 为初值，直接用 `6×6` 阻尼最小二乘（DLS）逐点跟踪。
 2. **平行夹爪两参数标定**
    - 现场只需用直尺标定两个开度数：`gap_open`（全开净距）与 `gap_empty`（空闭止点）；
    - `close` 稳态后：`gap > gap_empty + 3 mm` 判为夹持成功；否则判为 `empty_grasp`（抓空），立即中止当前队列后续搬运段，重新拍图交回 Agent 补抓；
