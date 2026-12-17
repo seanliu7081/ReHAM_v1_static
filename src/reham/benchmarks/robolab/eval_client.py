@@ -12,15 +12,17 @@ from robolab.core.task.instruction import primary_instruction
 from robolab.eval.base_client import InferenceClient
 
 from reham.robots.droid.exceptions import EpisodeStopped
+from .camera import CameraGuard, CameraUnavailable
 
 
 class PolicyEnvironment:
     """Robot/sensor handles and the action handoff. Scoring and stepping belong to RoboLab."""
 
-    def __init__(self, env, publish):
+    def __init__(self, env, publish, require_rgbd):
         self.scene = env.scene
         self.device = env.device
         self.step = publish
+        self.require_rgbd = require_rgbd
         raw_max = getattr(env, "max_episode_length", None)
         self._max_episode_length = int(raw_max) if raw_max is not None else None
 
@@ -46,7 +48,7 @@ class ReHAMInferenceClient(InferenceClient):
         self.args = args
         self._cv = threading.Condition()
         self._thread = None
-        self._env = self._cfg = None
+        self._env = self._cfg = self._cameras = None
         self.rb = self.harness = None
 
     def bind_environment(self, env, env_cfg, scene_dir):
@@ -67,6 +69,7 @@ class ReHAMInferenceClient(InferenceClient):
         self._host_hold = self._gate_warning = None
         self._settle_positions = []
         self._action = self._error = self.exit_reason = None
+        self._cameras = CameraGuard(self._env) if hasattr(self._env, "scene") else None
         self.calibration = self._audit_calibration()
         self._thread = threading.Thread(target=self._worker, name=f"reham-{episode_idx}")
         self._thread.start()
@@ -92,7 +95,9 @@ class ReHAMInferenceClient(InferenceClient):
         if device.startswith("cuda"):
             # CUDA's current device is thread-local, including bare "cuda" allocations in SAM.
             torch.cuda.set_device(device)
-        policy_env = PolicyEnvironment(self._env, self._publish)
+        if self._cameras is None:
+            raise RuntimeError("DROID policy requires a live RGB-D scene")
+        policy_env = PolicyEnvironment(self._env, self._publish, self._cameras.require)
         self.rb = DroidSimRobot(policy_env, downsample_2x=True, fixed_base_from_config=True)
         self.rb.episode_id = self._episode_idx
         astra = episode_client(self.args, self.run_dir)
@@ -105,6 +110,8 @@ class ReHAMInferenceClient(InferenceClient):
         self.harness.adapter_sha256 = source_digest(Path(__file__).resolve().parent)
         self.harness.step_owner = "host"
         self.harness.log("external_calibration_audit", calibration=self.calibration)
+        for event in self._cameras.events:
+            self.harness.log("camera_refresh", **event)
         return run_reham(self.harness)
 
     def _policy_phase(self):
@@ -116,6 +123,16 @@ class ReHAMInferenceClient(InferenceClient):
                 error = getattr(self.harness, "model_error", None)
                 if error is not None and error.infrastructure:
                     raise error
+        except CameraUnavailable as exc:
+            # The last command is already acknowledged. Only the original checked
+            # terminal latch may be sent after a failed refresh, never another plan.
+            self.exit_reason = "infrastructure_error"
+            self.harness.finished = False
+            self.harness.log("v3_infrastructure_error", error_type=type(exc).__name__, reason=str(exc))
+            self.harness.log("policy_end", status=self.exit_reason, finished=False,
+                             t_phys_s=self.rb.steps * self.rb.dt_s, detector_assets=self.harness.seg.assets,
+                             gate_timing_ms=self.rb.step_ledger.gate_timing_ms(),
+                             budget=self.rb.step_gate.budget.snapshot())
         except (MemoryError, OSError, torch.OutOfMemoryError) as exc:
             if self.rb is not None and self.rb.steps > 0 and self.harness is not None:
                 self.exit_reason = "infrastructure_error"
@@ -201,6 +218,15 @@ class ReHAMInferenceClient(InferenceClient):
         with self._cv:
             if not self._done:
                 _synchronize(self._env.device)
+                # Kit owns the render loop on this thread. The worker is parked
+                # until the three camera buffers have been checked together.
+                if not self._finishing and self._cameras is not None:
+                    count = len(self._cameras.events)
+                    ready = self._cameras.check(steps)
+                    if self.harness is not None and len(self._cameras.events) > count:
+                        self.harness.log("camera_refresh", **self._cameras.events[-1])
+                    if not ready and not self._issued:
+                        raise CameraUnavailable("no initial RoboLab workspace observation")
                 self._policy_turn = True
                 self._cv.notify_all()
                 self._cv.wait_for(lambda: self._done or self._action is not None)
@@ -251,7 +277,7 @@ class ReHAMInferenceClient(InferenceClient):
     def close(self):
         self.reset()
         self._release_policy()
-        self._env = self._cfg = None
+        self._env = self._cfg = self._cameras = None
 
     def _settle_audit(self, steps):
         warning = self._gate_warning
@@ -293,6 +319,7 @@ class ReHAMInferenceClient(InferenceClient):
             "reham_effort": self.args.effort,
             "reham_instruction_type_requested": self.args.instruction_type[0],
             "reham_calibration": self.calibration,
+            "camera_refreshes": self._cameras.events if self._cameras is not None else [],
             "astra": h.astra.stats(),
             "sam3": {"calls": h.seg.calls, "seconds": round(h.seg.seconds, 3),
                      "assets": getattr(h.seg, "assets", None)},

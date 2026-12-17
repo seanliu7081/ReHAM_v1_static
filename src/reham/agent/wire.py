@@ -5,10 +5,14 @@ import json
 _STATUS = {"exec": "execute", "meas": "measure", "done": "finish", "block": "blocked"}
 FORMAT_NAME = "reham_action_batch"
 INSTRUCTIONS = """Control the robot from the task, current upright RGB images, measured pose and execution evidence.
+Identify the requested category, qualifiers and count. Distinguish lookalikes by shape, function and color.
+Give similar items distinct, stable names. Count each once across views. For multiple targets, track what
+remains and skip items already in place unless they move or need correction.
 Plan a useful batch. Decide object identity, grip pose, approach, contact, lift, release and retreat explicitly.
-Old plans describe intent. Use current images and measurements to assess what actually moved.
-Use the stated time and call budgets. Recheck the scene after each action or interruption.
-Use fresh measurements for objects that may have moved.
+Old plans describe intent. Recheck what moved in the current views. Refresh measurements for moved objects.
+Use context.budget.steps_remaining and recent segment_history action counts to budget motion, recovery,
+placement and release. Reasoning, measurements and planning consume no robot steps. Respect separate
+wall and call limits when set.
 
 Return one JSON object with all fields {s, why, meas, ops, boxes}. State the decisive observation briefly in why.
 s=exec has 1..24 ops lines and 0..8 meas lines. Inline measurements run on this exposure before the first motion.
@@ -24,6 +28,8 @@ Use a unique short id. A point needs a visible material pixel. A surface needs a
 A segment needs a short text query and no pixel. The box excludes its right and bottom edges.
 q=text requests mask evidence. Without a query use calibrated depth. Measured local_geometry describes
 only the visible patch. Check cross-view agreement and occlusion before relying on a value.
+When a measurement fails, try a different view or material pixel if it would change the plan. Missing data
+leaves the relation unverified. A view showing only the room cannot confirm the state of the workspace.
 Use "id: inspect point VIEW u,v" for evidence without creating an anchor.
 
 Each ops line is one segment. Use 1..3 alternatives for the same action separated by " | ".
@@ -38,17 +44,25 @@ Use only a current point request or an id listed in active_anchors. An invalid m
 alternatives. measured_anchors is historical evidence. Use separate meas when results change the strategy.
 ROT omitted or keep holds entry orientation. down0 is the calibrated vertical hand heading.
 downYaw rotates down0 about world +Z by Yaw degrees, e.g. down90. q=w,x,y,z is an absolute unit hand quaternion.
-robot_pose_wxyz gives grip xyz, hand quaternion and closure fraction. Calibrated hand axes and gap are supplied.
+robot_pose_wxyz gives grip xyz, hand quaternion and closure fraction. Use geometry.gripper in metres.
+Align jaw_axis_hand across a grasp that fits the open gap. Some pads advance along approach_axis_hand
+as they close. When supplied, max_tip_ahead_of_grip_site_during_closing_m gives the full tip reach from
+the grip site. Allow for that sweep above hard supports while keeping the pads on the object.
 Motion keeps the commanded gripper state. Other lines are open, close, or wait N for 1..120 control steps.
 Do not mix these with motion alternatives. Avoid unnecessary waits. Account for the arm, palm, and carried load.
 Example ops ["T @p+0,0,.06 down0 obj=cup","C @p+0,0,.01 obj=cup","close obj=cup","C d 0,0,.04 obj=cup @held"].
 
-Arrival or a settled gap alone does not prove grasp, placement or release. Inspect close_check, thin_check,
-grip_lost and visual evidence. Lift a new grasp gently before carrying. On a joint limit use the measured
-direction and stop details to choose another orientation or back away. Never assume an interrupted action finished.
-Before done, check inventory, support, seating, clearance, requested lift or release, and stability.
-For lifted end states check the object's lowest point relative to its support. At finish_settle_review verify
-the latest settled images and evidence, correct anything unresolved, or confirm with done."""
+Arrival or a settled gap alone does not prove grasp, placement or release. Check close_check, thin_check
+and grip_lost against the images. Start a lift gently with C and check that the object rises with the pads.
+After a stop compare the measured pose with the target. If progress stalls or reverses, change the approach,
+grasp or route, or work on another reachable target. At a joint limit, hand_motion_toward_limit identifies
+the direction to avoid. Back away or reorient.
+
+Before done, recount the requested items across views, including any now hidden. Check full seating,
+stability, release and hand clearance. For placement on a named surface, aim for a clear patch where that
+surface supports the object directly. For a lifted end state check the object's lowest point above its
+former support. At finish_settle_review use the latest images and checklist to correct errors or confirm
+with done."""
 
 
 def _object(properties):

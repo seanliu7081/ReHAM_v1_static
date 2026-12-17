@@ -15,7 +15,7 @@ from __future__ import annotations
 from collections import deque
 from reham.perception.frames import Frame as CalibratedFrame
 from dataclasses import dataclass
-from reham.execution.finger import OpenHold
+from reham.execution.finger import FingerHold
 from reham.execution.steps import issue_step, StepLedger, StepCommitGate, hold_ticks
 from .exceptions import StageFailure
 
@@ -366,33 +366,46 @@ class DroidSimRobot:
         return slides, angle, rate
 
     def open_hold(self, grip, q, *, forecast=False):
-        """Forecast a continuously open, empty simulated drive.
+        """Forecast a continuously open, empty simulated drive."""
+        if grip is not None and grip <= 0 and self.grip_cmd <= 0:
+            return self._finger_hold(q, closing=False, forecast=forecast)
 
-        A change of segment need not interrupt the physical command. Require
-        three consecutive measured open acknowledgements in the same episode,
-        including holds across a handoff, before narrowing an actual sweep.
-        """
-        if (grip is None or not (grip <= 0 and self.grip_cmd <= 0) or self._payload_attached
-                or getattr(self, "open_hold_missed", False)
+    def carry_hold(self, grip, q):
+        """Only a sustained close on an attached load can limit reopening."""
+        if grip is not None and grip > 0 and self.grip_cmd > 0:
+            return self._finger_hold(q, closing=True)
+
+    def _finger_hold(self, q, *, closing, forecast=False):
+        """Require three consecutive stable acknowledgements before actual use."""
+        if (self._payload_attached or getattr(self, "open_hold_missed", False)
+                or getattr(self, "carry_hold_missed", False)
                 or getattr(self, "last_step_refusal", {}).get("step") == self.steps):
             return None
         full = self.model.f_eff_from_theta(0.)
-        target = np.array([full, -full])
+        target = np.asarray(q[7:9]) if closing else np.array([full, -full])
         tol = .0004  # per jaw, half the existing .8 mm response tolerance
         if not forecast:
             ledger = getattr(self, "step_ledger", None)
             if ledger is None or ledger.pending is not None or len(ledger.receipts) < 3:
                 return None
             history = ledger.receipts[-3:]
+            previous = history[0]
             for step, row in enumerate(history, self.steps - 2):
+                # The settled tail of an explicit opening can lead into
+                # transit. Never borrow samples from before a new stroke.
+                if (row.phase == "gripper" and
+                        (closing or previous.phase != "gripper" or row.segment != previous.segment
+                         or row.queue != previous.queue)):
+                    return None
                 if (row.step != step or row.episode != getattr(self, "episode_id", None)
                         or not row.confirmed or row.post_status != "ok"
-                        or row.phase not in ("trajectory", "settle", "contact", "brake", "hold",
+                        or row.phase not in ("gripper", "trajectory", "settle", "contact", "brake", "hold",
                                             "safe_wait", "review_hold")
-                        or len(row.command) != 8 or row.command[-1] != 0.
+                        or len(row.command) != 8 or row.command[-1] != float(closing)
                         or row.measured is None or len(row.measured) != 9
                         or not np.all(np.abs(row.measured[7:9] - target) <= tol)):
                     return None
+                previous = row
             if not np.array_equal(q[7:9], history[-1].measured[7:9]):
                 return None
         data = self.robot.data
@@ -404,16 +417,26 @@ class DroidSimRobot:
         speed, stiffness, effort = (float(_to_numpy(getattr(data, name))[0, self._finger_jidx])
                                     for name in fields)
         if (not np.isfinite([speed, stiffness, effort, self.dt_s]).all()
-                or min(speed, stiffness, effort, self.dt_s) <= 0. or rate.max() > speed):
+                or min(speed, stiffness, effort, self.dt_s) <= 0. or rate.max() > speed
+                or not np.all(np.abs(slides - target) <= tol)):
             return None
         # Allow the measured residual rate for a full tick plus one nominal
         # servo saturation span. A weak drive, unsettled jaw or obstruction
         # uses finger_bounds. The extra padding covers small follower deflections.
-        hold = OpenHold(full, travel=.001, padding=.0002)
+        if closing:
+            # A slipping payload can still let the fingers close all the
+            # way. Only bound reverse travel against the latched drive.
+            theta = np.min(angle - rate * self.dt_s) - effort / stiffness
+            outer = self.model.f_eff_from_theta(theta) + tol
+            if outer >= full or self.measured_opening(q, conservative=True) <= .002:
+                return None
+            return FingerHold(self.model.closed_finger, outer)
+        travel = .001
+        hold = FingerHold(full - travel, full)
         theta = np.max(angle + rate * self.dt_s) + effort / stiffness
         excursion = full - self.model.f_eff_from_theta(theta)
-        if (not np.all(np.abs(slides - target) <= tol) or not hold.contains(q[7:9])
-                or not np.all(np.abs(q[7:9] - target) <= tol) or excursion + tol > hold.travel):
+        if (not hold.contains(q[7:9]) or not np.all(np.abs(q[7:9] - target) <= tol)
+                or excursion + tol > travel):
             return None
         return hold
 
@@ -514,6 +537,18 @@ class DroidSimRobot:
             self.on_step(self, obs, reward, terminated, truncated, info)
         return obs
 
+    def step_pre(self, phase, cmd, predicted):
+        # A camera failure between commands must also interrupt an already
+        # planned segment. Preserve the guarded, immutable host hold.
+        if phase != "terminal_settle":
+            self._require_rgbd()
+
+    def step_post(self, phase, cmd):
+        # Stop on the failed observation after the gate has acknowledged the
+        # command, even if it was the last move in a queue or budget.
+        if phase != "terminal_settle":
+            self._require_rgbd()
+
     def step_joints(self, q_cmd7: np.ndarray, grip: float | None = None, posture: np.ndarray | None = None):
         gate = gate_for(self)
         return gate.drive(gate.joints(q_cmd7, posture, grip), "trajectory")
@@ -528,6 +563,11 @@ class DroidSimRobot:
             self.step_joints(q_hold, grip=grip)
 
     # ------------------------------------------------------------------ cameras
+    def _require_rgbd(self):
+        check = getattr(getattr(self, "env", None), "require_rgbd", None)
+        if check is not None:
+            check()
+
     def robot_surface_world(self, q: np.ndarray | None = None) -> np.ndarray:
         """Dense world-frame surface points of all robot bodies (including base links) at joint state q."""
         q_use = self.q() if q is None else np.asarray(q, dtype=float)
@@ -600,6 +640,7 @@ class DroidSimRobot:
         return mask
 
     def capture(self, camera: str = LEFT_CAMERA) -> Frame:
+        self._require_rgbd()
         sensor_name = ROBOLAB_CAMERA_MAP[camera]
         cam = self.env.scene[sensor_name]
         rgb = _to_numpy(cam.data.output["rgb"])[0]

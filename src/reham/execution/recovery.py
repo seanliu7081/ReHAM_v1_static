@@ -170,6 +170,8 @@ class SegmentClearance:
 
 
 class RecoveryMotion(SelfGuardMotion):
+    contact_payload_margin_m = .003
+
     def _contact_brake(self, q, limits, posture, brake, predict, zero, intent, level):
         """Choose a native posture only after predicting its ability to unload the bottleneck."""
         if level is None:
@@ -312,7 +314,7 @@ class RecoveryMotion(SelfGuardMotion):
             # This exact query also includes observed surfaces outside the ESDF grid.
             d = checker.near.distance(load, exclude, free_near=checker.free_near, unknown=False)
             k = int(d.argmin())
-            rows["payload"] = (d[k], load[k], .003)
+            rows["payload"] = (d[k], load[k], self.contact_payload_margin_m)
             if scene.table_z is not None:
                 clearance = support_distance(load, scene.table_z, getattr(scene, "table_xy", None))
                 k = int(clearance.argmin())

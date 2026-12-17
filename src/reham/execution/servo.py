@@ -68,8 +68,22 @@ def run_servo(motion, gate, candidate, name, propose, *, step_cap=None):
     skill, start = candidate["skill"], rb.steps
     phase = _servo_phase(motion, candidate)
     entry = rb.eef_pose()
+    # Explicit waits may follow a disturbed grasp. Reobserve a continuing
+    # slide instead of spending the entire wait following it with the hand.
+    wait_rest = (getattr(motion, "compliant_grip_rest", None) if skill == "wait" and
+                 candidate.get("profile") == "contact" and phase == "contact" else None)
+    last_drift = 0.
     while True:
         n = rb.steps - start
+        if wait_rest is not None and n:
+            R, p = rb.eef_pose()
+            ep = float(np.linalg.norm(p - entry[1]))
+            er = float(np.linalg.norm(rot_err(entry[0], R)))
+            drift = max(ep / wait_rest[1], er / wait_rest[2])
+            if drift > last_drift > 1.:
+                return False, "wait_drift", dict(position_error_m=ep, orientation_error_rad=er,
+                                                actual_xyz_m=p.tolist(), entry_xyz_m=entry[1].tolist())
+            last_drift = drift
         if skill == "wait" and n >= candidate["max_steps"]:
             return True, "wait_elapsed", {}
         if step_cap is not None and n >= step_cap:
@@ -164,6 +178,7 @@ class ContactProgress:
     def __init__(self, motion, skill, grip, entry_p, *, history):
         self.motion, self.skill, self.grip, self.entry_p = motion, skill, grip, entry_p
         self.errors = deque(maxlen=history)
+        self.near_goal = deque(maxlen=4)
         self.open_errors = deque(maxlen=history)
         self.stable = self.still = 0
         self.interaction = {}
@@ -263,6 +278,17 @@ class ContactProgress:
             if er > (.08 if constrained else .04):
                 info["singularity_relaxed_rad"] = round(er_par, 4)
             return True, "arrived", {**info, **self.interaction}
+        # Load sag can leave the tool just outside the nominal 2 mm band.
+        # Preserve precision on open approaches and short corrections.
+        rest = getattr(motion, "contact_rest_m", None)
+        if (rest is not None and self.grip > 0 and ep <= min(rest, .25 * chord_len)
+                and er <= .04 and np.linalg.norm(df) < 8.):
+            self.near_goal.append(p.copy())
+            if (len(self.near_goal) == self.near_goal.maxlen
+                    and np.linalg.norm(np.ptp(self.near_goal, axis=0)) < .0015):
+                return True, "arrived", dict(info, **self.interaction, arrival_basis="compliant_rest")
+        else:
+            self.near_goal.clear()
         err = (max(0., e_along) + .25 * e_lat if constrained else ep) + .05 * (er_perp if singular else er)
         if self.stalled(err):
             reason = "segment_stall"

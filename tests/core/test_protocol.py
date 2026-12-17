@@ -38,6 +38,29 @@ def make_protocol(raw, aliases, dt=.05, R=np.eye(3)):
     return AgentProtocol(h, Calibration(R, {"nominal_open_inner_gap_m": .08}, aliases, dt))
 
 
+def test_shared_guidance_uses_supplied_closing_reach_and_available_action_steps():
+    from reham.robots.droid.protocol import calibration
+
+    proto = make_protocol(packet("close"), {"wrist": "wrist"})
+    proto.rb.max_steps = 100
+    budget = {"steps_remaining": 76, "reserved_terminal_steps": 20}
+    requests = []
+    for hand in (proto.calibration, calibration(proto.h)):
+        names = list(hand.views.values())
+        frames = FrameSet(names, [camera(n) for n in names])
+        AgentProtocol(proto.h, hand).request(frames, {"budget": budget})
+        _, instructions, content, _ = proto.h.model_call.call_args.args
+        fields = json.loads(content[0]["text"])
+        assert instructions == INSTRUCTIONS and "context.budget.steps_remaining" in instructions
+        assert fields["context"]["budget"] == budget
+        assert fields["context"]["timing"]["steps_remaining"] == 96
+        requests.append(fields["geometry"]["gripper"])
+    reach = "max_tip_ahead_of_grip_site_during_closing_m"
+    assert reach in INSTRUCTIONS and reach not in requests[0]
+    assert requests[1][reach] == pytest.approx(.0327)
+    assert requests[1]["open_tip_ahead_of_grip_site_m"] == pytest.approx(.019)
+
+
 @pytest.mark.parametrize("count,dt", [(1, .05), (2, .05), (3, 1./15), (4, 1./30)])
 @pytest.mark.parametrize("inline", [False, True])
 def test_named_frames_and_measurement_memory(count, dt, inline):

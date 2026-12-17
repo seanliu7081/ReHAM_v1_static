@@ -9,12 +9,14 @@ from reham.execution.steps import acknowledged_steps
 
 def checklist(params=REVIEW):
     return (
-        "Check the requested inventory, including objects no longer visible.",
-        f"Use the latest views. An open hand below {params.retract_low_m:.2f} m or within "
-        f"{params.retract_near_m:.2f} m of a surface can rise up to {params.retract_m:.2f} m for visibility.",
-        "Verify full seating, support and stability for each placed object.",
-        f"Verify release and clearance. For a lifted object check the whole object is at least "
-        f"{params.lift_clear_m:.2f} m above its former support when a lift is required.",
+        "Recount distinct items matching the requested category and attributes. Check the requested number "
+        "or all matching items as instructed. Include earlier sightings and flag any unverified placements.",
+        f"Use the latest views. An empty open hand below {params.retract_low_m:.2f} m above the table or within "
+        f"{params.retract_near_m:.2f} m of a surface may have risen up to {params.retract_m:.2f} m for visibility.",
+        "Check stable seating, release and gripper clearance. For placement on a surface, verify direct support. "
+        "Look for objects caught on a rim, leaning on a wall, overhanging an edge or resting on an unrelated item.",
+        f"Only for a lifted end state, check that the object's lowest point is at least {params.lift_clear_m:.2f} m "
+        "above its former support. Reported heights are relative to the table. A hidden underside can be lower.",
     )
 
 

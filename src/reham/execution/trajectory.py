@@ -21,6 +21,10 @@ class ExecResult:
 
 
 class TimedExecutor:
+    # Some drives report an instantaneous substep rate even when successive
+    # encoder positions are stationary under load. Disabled without calibration.
+    loaded_settle_speed = None
+
     def __init__(self, robot, rm, log=None):
         self.robot = robot
         self.on_trajectory = None
@@ -108,7 +112,8 @@ class TimedExecutor:
                 review = getattr(guard, "check_open_hold", None)
                 missed = review(measured[-1]) if review is not None else None
                 if missed:
-                    info["open_hold_missed"] = True
+                    carry = missed.get("reason") == "carry_hold_prediction_missed"
+                    info["carry_hold_missed" if carry else "open_hold_missed"] = True
                 index = k
                 if settling:
                     err = float(np.linalg.norm(rb.eef_pose()[1] - P[-1]))
@@ -176,9 +181,15 @@ class TimedExecutor:
             # Check the measured result after the final allowed correction as well.
             for extra in range(max_extra + 1):
                 e = np.linalg.norm(rb.eef_pose()[1] - P[-1])
-                slow = np.abs(rb.joint_vel()[:7]).max() < .05
+                speed = float(np.abs(rb.joint_vel()[:7]).max())
+                slow = speed < STOP_SPEED
                 stable = stable + 1 if e < settle_tol and slow else 0
                 if (e < .004 and slow) or stable >= 3:
+                    break
+                if (self.loaded_settle_speed is not None and grip > 0 and extra >= 3
+                        and speed < self.loaded_settle_speed and e < settle_tol
+                        and self._steady_endpoint(measured, timed, settle_tol)):
+                    info.update(settle_basis="encoder_window", settle_speed_rad_s=speed)
                     break
                 if extra == max_extra:
                     info["settled"] = False
@@ -189,6 +200,18 @@ class TimedExecutor:
                     return failed
             info["settled"] = True
         return finish("done")
+
+    def _steady_endpoint(self, measured, timed, tolerance):
+        """Require a quiet arm and a near-target grip site over three checked intervals."""
+        from reham.geometry import rot_err
+
+        recent = np.asarray(measured[-4:])
+        if not np.max(np.ptp(recent[:, :7], axis=0)) < .004:
+            return False
+        R, p = self.rm.site_pose(recent)
+        return (np.linalg.norm(np.ptp(p, axis=0)) < .0015
+                and np.linalg.norm(p - timed.p[-1], axis=1).max() < min(tolerance, .010)
+                and all(np.linalg.norm(rot_err(timed.R[-1], r)) < .06 for r in R))
 
     @staticmethod
     def _joint_gaps(Q, limits):

@@ -75,6 +75,34 @@ def test_static_error_outside_arrival_tolerance_times_out(drive):
     assert result.steps == 3 and result.info["final_err"] > .015
 
 
+def test_sustained_grasp_can_settle_by_encoder_window(drive):
+    ex, cm, timed = offset_endpoint(drive, offset=.01)
+    rb = ex.robot
+    rb.env.data.joint_vel[0, 4] = .13
+    result = ex.run_timed(timed, cm, grip=1., max_extra=3)
+    assert result.status == "done" and result.info["settle_basis"] == "encoder_window"
+    assert result.steps == 3 and all(r.confirmed for r in rb.step_ledger.receipts)
+    assert "brake_state" not in result.info
+
+
+@pytest.mark.parametrize("case", ["drifting", "fast", "open", "wrong_angle", "short_window"])
+def test_encoder_window_cannot_mask_motion_or_bad_pose(drive, case):
+    from reham.geometry import rot_z
+
+    ex, cm, timed = offset_endpoint(drive, offset=.01)
+    rb = ex.robot
+    rb.env.data.joint_vel[0, 4] = .5 if case == "fast" else .13
+    if case == "wrong_angle":
+        timed.R[0] = rot_z(.12) @ timed.R[0]
+    if case == "drifting":
+        def slide():
+            rb.env.data.joint_pos[0, 0] += .002
+        rb.after_step = slide
+    result = ex.run_timed(timed, cm, grip=-1. if case == "open" else 1.,
+                          max_extra=2 if case == "short_window" else 3)
+    assert result.status == "settle_timeout" and not result.info["settled"]
+
+
 @pytest.mark.parametrize("blocker", ["payload", "finger", "self", "postcheck"])
 def test_settle_remains_guarded_outside_terminal_tube(drive, blocker):
     ex, cm, timed = offset_endpoint(drive)

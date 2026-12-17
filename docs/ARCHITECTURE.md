@@ -8,6 +8,8 @@
 
 [Panda](../src/reham/robots/panda/binding.py) 和 [DROID](../src/reham/robots/droid/binding.py) 分别把设备标定和原生控制器交给 [create_session](../src/reham/agent/session.py)。桌面上方清空旧持物的下界由机器人工作区定义，Panda 为 5 mm，DROID 为 8 mm。两者使用同一套感知、动作语义、规划和反馈代码。
 
+RoboLab 每次交给策略控制前，[相机检查](../src/reham/benchmarks/robolab/camera.py)会核对三路帧号和外部视角的有效深度。若两个外部视角都只剩远景，宿主释放空闲的 CUDA 缓存。遇到远景或旧帧时，宿主在同一物理步重新渲染，最多尝试四次，过程记入 `camera_refresh`。初始画面无法恢复时不下发动作。执行中无法恢复时记录 `infrastructure_error`，结束主动控制并转入宿主保位。
+
 ## 从观察到交接
 
 1. [FrameSet](../src/reham/perception/frames.py) 核对相机名、曝光与关节读数。[协议](../src/reham/agent/protocol.py)在当前 RGB-D 上解析测点。`inspect point` 只读，普通测点生成世界坐标锚点。[StaticScene](../src/reham/execution/ownership.py) 在批次入口绑定目标，抓取锚点延迟到交接时过期。
@@ -15,6 +17,12 @@
 3. [TRACE](../src/reham/execution/trace.py) 先试直线，再按需生成 CP-5 种子并执行搜索。每次请求单独计时，同时受宿主期限约束。转运前验证实测手指、载荷和出发状态，空手转运保留持续开爪的预测。终点按实测静稳判定。
 4. [逐拍提交](../src/reham/execution/steps.py) 核对原生命令与回执。轨迹执行检查障碍物、自碰、关节限位和手指扫掠。局部拒绝、抓空或滑落时，[停稳逻辑](../src/reham/execution/trajectory.py) 使用实测关节位置作为保位目标。静稳时无需多走一步。若保位也被拒绝，锁步仿真停在最后确认的读数并报告拒绝原因。实测硬限位越界、非有限读数和未对账命令会终止执行。
 5. [决策循环](../src/reham/agent/loop.py) 在交接后重新取图。Agent 收到实测位姿、指间距、失败原因和未执行的意图，可据此重新规划。[完成复核](../src/reham/agent/finish.py) 在预算允许时检查视野，执行受检撤手和最多 2 秒保位，再由 Agent 根据新图确认或纠正。
+
+## DROID 的执行容差
+
+- 连续三拍回执确认全开或稳定持物时，[手指扫掠](../src/reham/execution/guard.py)按驱动和两侧实测值估计下一拍可能覆盖的范围。持物时保留向内闭合的全行程。指令反转、制动或证据不足时使用原范围。
+- 闭爪转运到终点后，若瞬时关节速度仍有波动，可用连续四次实测的关节和末端位姿确认到位。日志中记为 `settle_basis=encoder_window`。制动仍须单独确认静止。
+- 闭爪局部动作保留常规到位判断。若已走完大部分行程且末端稳定，允许小幅负载下垂，记为 `arrival_basis=compliant_rest`。局部持物与观测障碍之间的标称间隙为 1 mm，持物与桌面的标称间隙仍为 3 mm。显式等待中若末端持续偏离初始位姿，返回 `wait_drift` 和实测偏移供重新决策。
 
 ## 持物与场景
 

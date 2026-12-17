@@ -168,6 +168,10 @@ class StepGuard(StartPinGuard):
                 and getattr(self._h, "held", None) is None and self._h.checker.attached is None
                 and self.rb.open_hold(grip, q) == self._open_hold):
             hold = self._open_hold
+        elif (brake_reference is None and "payload" in self.names and hasattr(self.rb, "carry_hold")
+              and getattr(self._h, "held", None) is not None
+              and getattr(self._h.checker.attached, "oid", None) == self._h.held):
+            hold = self.rb.carry_hold(grip, q)
 
         def check(points, radii, site, excursion):
             # Use zone allowances only if the entire reviewed span is inside.
@@ -181,8 +185,9 @@ class StepGuard(StartPinGuard):
             return dict(hit, source="native_finger_sweep"), mask if mask.any() else None
 
         hit = check_sweep(self.rm, self.rb, q, predicted, grip, self.rb.dt_s, check,
-                          static_cover=self._finger_cover, arm_path=path, open_hold=hold)
+                          static_cover=self._finger_cover, arm_path=path, hold=hold)
         if hold is not None and hit is None:
+            self._expected_hold = hold
             self._expected_hold_step = self.rb.steps + 1
         return hit
 
@@ -332,8 +337,11 @@ class StepGuard(StartPinGuard):
         if self._expected_hold_step is not None and self.rb.steps == self._expected_hold_step:
             self._expected_hold_step = None
             measured = self.rb.open_knuckles()
-            if (measured is None or not self._open_hold.contains(measured[0])
-                    or not self._open_hold.contains(q[7:9])):
+            hold = self._expected_hold
+            if measured is None or not hold.contains(measured[0]) or not hold.contains(q[7:9]):
+                if hold is not self._open_hold:
+                    self.rb.carry_hold_missed = True
+                    return {"group": "finger", "reason": "carry_hold_prediction_missed"}
                 self.rb.open_hold_missed = True
                 return {"group": "finger", "reason": "open_hold_prediction_missed"}
 

@@ -7,16 +7,15 @@ from .motion import attached_exclusion
 
 
 @dataclass(frozen=True)
-class OpenHold:
-    """Nominal sustained-open linkage and its additional geometric uncertainty."""
-    full: float
-    travel: float
-    padding: float
+class FingerHold:
+    """One-tick forecast for a sustained command, in effective slide coordinates."""
+    inner: float
+    outer: float
+    padding: float = .0002
 
     @property
     def bounds(self):
-        inner = self.full - self.travel
-        return np.array([inner, -self.full]), np.array([self.full, -inner])
+        return np.array([self.inner, -self.outer]), np.array([self.outer, -self.inner])
 
     def contains(self, slides):
         lo, hi = self.bounds
@@ -86,11 +85,11 @@ def finger_volumes(model, q_now, q_next, low, high, *, slices=2, max_bin=.002, s
 
 
 def check_sweep(model, robot, q_now, q_next, grip, dt, check_volume, *, static_cover=None,
-                arm_path=None, open_hold=None):
+                arm_path=None, hold=None):
     """Check both native slide intervals, refining ambiguous time and aperture cells."""
     lo, hi = native_slide_bounds(robot, grip, dt)
-    if open_hold is not None:
-        lower, upper = open_hold.bounds
+    if hold is not None:
+        lower, upper = hold.bounds
         lo, hi = np.maximum(lo, lower), np.minimum(hi, upper)
     # A delayed actuator may not move at all during this command.
     lo, hi = np.minimum(lo, q_now[7:9]), np.maximum(hi, q_now[7:9])
@@ -189,7 +188,13 @@ class StaticFingerCover:
             if mask is None:
                 return hit
             sel = mask[inv]
-            return query(local[sel], radii[sel])[0]
+            # At a single native interval, use each point's actual chord.
+            # Adding the worst translations and rotations independently
+            # overstates motion, especially near a stationary pivot.
+            x = local[sel]
+            chord = x @ (R[b] - R[a]).T + (p[b] - p[a])
+            margin = .5 * np.linalg.norm(chord, axis=1) + curvature[a]
+            return check(x @ rm.T + pm, radii[sel] + margin, pm, dp)[0]
 
         return visit(0, len(path) - 1)
 

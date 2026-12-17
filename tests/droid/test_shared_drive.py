@@ -21,6 +21,79 @@ def drive(model):
     return make_motion(rm, cm, make_robot(rm, WallPlant(rm, q0)))
 
 
+@pytest.mark.parametrize("grip,gap,span,force,drift,arrives", [
+    (1., .0035, .04, 2., 0., True),
+    (-1., .0035, .04, 2., 0., False),   # open approach
+    (1., .0035, .004, 0., 0., False),   # tiny correction
+    (1., .008, .04, 0., 0., False),     # outside loaded approach tolerance
+    (1., .0035, .04, 20., 0., False),   # blocked under load
+    (1., .0031, .04, 0., .0006, False), # still crossing the target
+])
+def test_contact_rest_needs_progress_and_a_quiet_endpoint(model, grip, gap, span, force, drift, arrives):
+    from reham.execution.servo import ContactProgress
+
+    m = drive(model)
+    R, p = m.rb.eef_pose()
+    u = np.array([0., 0., 1.])
+    goal = p + span * u
+    progress = ContactProgress(m, "move_relative", grip, p, history=m.stall_history)
+    for n in range(4):
+        dp = (gap + (3 - n) * drift) * u
+        result = progress.observe(n, R, goal - dp, goal, dp, u, span, np.linalg.norm(dp),
+                                  0., False, False, 0., 0., 1., 1., force * u)
+        if n < 3:
+            assert result is None
+    if arrives:
+        assert result[:2] == (True, "arrived") and result[2]["arrival_basis"] == "compliant_rest"
+    else:
+        assert result is None
+
+
+@pytest.mark.parametrize("velocity,expected", [(0., "wait_elapsed"), (.01, "wait_drift")])
+def test_explicit_wait_reports_an_uncontrolled_slide(model, velocity, expected):
+    m = drive(model)
+    rb = m.rb
+    def slide(action):
+        rb.env.data.joint_pos[0, 0] += velocity
+        return None, None, False, False, {}
+    rb.env.step = slide
+    candidate = dict(skill="wait", gripper="keep", profile="contact", max_steps=20)
+    ok, reason, info = m._contact(candidate, *rb.eef_pose(), None)
+    assert reason == expected and ok == (velocity == 0.)
+    if not ok:
+        assert info["position_error_m"] > .015 and 1 < rb.steps < 20
+    else:
+        assert rb.steps == 20
+
+
+def test_local_load_allows_close_clearance_but_keeps_table_and_obstacle_checks(model):
+    from reham.execution.motion import Checker
+    from reham.world.scene import SceneMap, FREE
+
+    m = drive(model)
+    rm, _, q = model
+    m._contact_model = rm
+    del m._contact_clearances  # exercise the real geometry query instead of the empty test scene
+    _, p = m.rb.eef_pose()
+    scene = m.h.scene = SceneMap(p - .1, p + .1, res=.01)
+    scene.state[:] = FREE
+    scene.table_z = p[2] - .002
+    ck = Checker(rm, scene)
+    ck.attached = SimpleNamespace(pts_site=np.zeros((1, 3)))
+    scene.finalize()
+    scene.cloud = np.array([p + [ck.near.SAMPLING + .0015, 0., 0.]])
+    rows = m._contact_clearances(ck, (), q, .04)
+    assert rows["payload"][0] == pytest.approx(.0015)
+    assert rows["plane_payload"][2] == .003
+    assert rows["arm"][2] == .005 and rows["palm"][2] == .003
+    for body, distance, blocked in [("payload", .0015, False), ("payload", .0003, True),
+                                    ("payload", -.0002, True), ("plane_payload", .002, True)]:
+        _, point, floor = rows[body]
+        entry = {body: (.01, point, floor)}
+        actual = {body: (distance, point, floor)}
+        assert bool(m._contact_obstacle(ck, (), actual, entry, entry, p)) == blocked
+
+
 def test_curve_interior_peak_and_wrist_relief_are_measured_before_submission(model):
     m = drive(model)
     rb, rm = m.rb, m.h.rm

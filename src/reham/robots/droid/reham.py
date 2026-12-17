@@ -141,6 +141,10 @@ class ReHAMMotion(ServoPolicy):
     direction_damping = config.P_CONTACT_LEASH.lam
     self_calibration = config.P_SELF_COLLISION_ESCAPE
     compliant_grip_rest = (.06, .015, .10)  # joint rate (rad/s), translation (m), angle (rad)
+    # The sensed load and the obstacle surface include sampling margins already.
+    # Keep a positive gap for local moves, separate from table and transit floors.
+    contact_payload_margin_m = .001
+    contact_rest_m = .005
     control_period_s = 1. / CONTROL_HZ
 
     def __init__(self, harness: ReHAMHarness, bridge: AgentProtocol):

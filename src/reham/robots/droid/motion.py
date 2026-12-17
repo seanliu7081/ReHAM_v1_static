@@ -33,6 +33,7 @@ class PositionGate(StepCommitGate):
 
 class Executor(TimedExecutor):
     stage_failure = StageFailure
+    loaded_settle_speed = .35  # rad/s instantaneous, subject to measured 0.2 s stability
 
     def _controller(self):
         from .droid_model import DroidControllerModel
