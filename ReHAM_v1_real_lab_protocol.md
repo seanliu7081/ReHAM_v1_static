@@ -1,6 +1,7 @@
 # ReHAM_v1_real · 实验室轻量机械臂（PiPER-X + 3×D455）真机部署 Protocol
 
-**适用场景**：实验室研究环境、单臂松灵 PiPER-X（6 轴轻量臂 + 官方平行夹爪）+ 3 台 RealSense D455、桌面轻小物体静态抓放 / 绕障 / 多轮视觉闭环纠错。
+**适用场景**：实验室研究环境、单臂松灵 PiPER-X（6 轴轻量臂 + 官方平行夹爪）+ 3 台 RealSense D455、桌面轻小物体静态抓放 / 绕障 / 多轮视觉闭环纠错。  
+**工作目录约定**：真机部署在独立自包含目录 `ReHAM_v1_static_real/` 中完成——所有代码（含 `BranchIK`、`PiperXModel`、D455 采图、CAN 驱动）、标定与配置均落入该目录内，不依赖、不软链、不修改任何外部旧目录源码。
 
 > **设计总纲**
 > 1. **“底层靠 10 行物理硬保护兜底，中层给真实深度噪声留足几何容差，上层靠 Stop-and-Shoot 静止采图与 Agent 视觉闭环重试纠错。”**
@@ -81,9 +82,12 @@ RealSense D455 在桌面距离存在 `3–8 mm` 深度起伏、边缘飞点以�
    - 上层 `ReHAMSession` / `ExecutionEngine`（`execution/control.py`）对机器人执行器的契约只有三个核心动作接口：`observe(*frames)`、`_transit(goals, obj_name, ...)`、`_contact(candidate, R, p, obj_name)`（外加 `holds_object()`、`_at_stop(gap)`、`set_obstacles()`、`gripper_command`）；
    - **只复用**：`agent/*`、`perception/*`、`world/*`、`src/traceplan/*`、`execution/{engine,control,targets,handoff,held,observation,ownership}.py` 及约 20 处改成 `arm_dof=6` 的 `trace*.py / transit.py` 规划桥接；
    - **独立编写 `robots/piper_x/motion.py`（约 200 行）**：完全绕开 `servo.py`、`self_escape.py`、`limit_pin.py`、`recovery.py`、`contact_leash.py`、`close_gate.py` 等 3,500+ 行 7 轴仿真控制代码（在新独立真机仓 `ReHAM_v1_static_real` 中甚至可直接忽略/不加载 `robots/panda`、`robots/droid` 与上述 7 轴专属仿真模块）。
-1. **6 轴 IK 架构：终点求逆用 `BranchIK`（解析初值 + 数值精修），沿途跟踪用局部 DLS**
+1. **6 轴 IK 架构：终点求逆用本地修正版 `BranchIK`（解析初值 + 数值精修），沿途跟踪用局部 DLS**
    - PiPER-X 并非球腕，而是 `J2 ∥ J3 ∥ J4` 三平行轴 + `74.66 mm` 腕偏置结构（`q5 = 0°` 条件良好 `σ_min ≈ 0.41`；奇异区位于限位边缘 `q5 ≈ ±90°`、肘伸直 `q3 ≈ -162.6°` 及肩轴正上方）；
-   - **远端目标求逆（`solve_ik` / TRACE 终点与种子）**：直接复用 `piper_x/kinematics.py` 的 **`BranchIK`**（`PiperXModel(BranchIK)`，先列出最多 8 组解析分支跳过限位墙，再做数值精修，过滤超限、自碰与 `σ_min < 0.015` 近奇异解；对 `down<Yaw>` 同时评估平行夹爪 `Yaw` 与 `Yaw + 180°`，选 `||q - q_now||` 最小解），**不使用 7 轴随机撒点的 `ArmIK`**；
+   - **远端目标求逆（`solve_ik` / TRACE 终点与种子）**：将 `BranchIK` 放入本仓 `src/reham/robots/piper_x/kinematics.py`（`PiperXModel(BranchIK)`，**不使用 7 轴随机撒点的 `ArmIK`**），并在迁入时打齐 3 项适配补丁：
+     1. **签名与开度单位对齐**：`solve_ik(R_target, p_target, q_ref, gap_m=None, *, finger=None, **_)` 兼容上层 `n_random / finger / deadline` 关键字参数，并将上层传入的单指半开度 `finger`（`0..0.04 m`）统一换算为双指总开度 `gap_m = 2.0 * finger`（同时确保 `PiperXModel.full_q` 与碰撞检查 `Checker` 的开度单位一致，避免手指碰撞宽度缩水一半）；
+     2. **先精修后卡限位**：解析初值允许 `±0.12 rad` 预筛余量进入 `self.ik(..., tol_p=1e-4, tol_r=1e-4)` 吸收 `1.5°–2.4°` 关节零偏与 URDF 截断角，**精修收敛后再严查关节限位** `[lo, hi]`；
+     3. **硬剔除自碰解**：直接剔除 `self_clearance < self_margin_m`（`8 mm`）的分支（而非仅加惩罚分排到队尾），再按位移、限位余量、`σ_min >= 0.015` 与自碰净空排序（平行夹爪由 `transit.py` 自动覆盖 `Yaw` 与 `Yaw + 180°` 对称姿态）；
    - **轨迹逐点展开（`trace_rollout`）与 `C` 段微步推进**：以当前实测/上一拍关节角 `q` 为初值，直接用 `6×6` 阻尼最小二乘（DLS）逐点跟踪。
 2. **平行夹爪两参数标定**
    - 现场只需用直尺标定两个开度数：`gap_open`（全开净距）与 `gap_empty`（空闭止点）；
